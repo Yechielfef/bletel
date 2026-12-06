@@ -190,6 +190,23 @@ html body main > .page-head > .wrap,.advertise-profile.wrap{max-width:1120px}
  .advertise-profile .feature-callout{padding:11px 13px;font-size:14px;margin-top:16px}
 }
 </style>
+<style id="placement-list-and-download-link">
+html body .advertise-profile .ad-rates-layout{grid-template-columns:minmax(0,1fr);gap:25px}
+html body .advertise-profile .ad-premium-column{padding-top:20px;border-top:1px solid #dce6f0}
+html body .advertise-profile .ad-premium-column h3{margin:0 0 9px;font-size:clamp(25px,2.6vw,35px);line-height:1.15}
+html body .advertise-profile .rates-h .dl-pdf{background:transparent!important;border:0!important;box-shadow:none!important;padding-inline:0;text-decoration:none;letter-spacing:0}
+html body .advertise-profile .rates-h .dl-pdf span{text-decoration:underline;text-decoration-thickness:1px;text-decoration-skip-ink:none;text-underline-offset:4px;transform:none!important}
+@media(max-width:640px){
+ html body .advertise-profile .ad-rates-layout{gap:20px}
+ html body .advertise-profile .ad-premium-column{padding-top:17px}
+}
+
+html body .advertise-profile .premium-rate-rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+html body .advertise-profile .premium-rate-rows li{min-width:0;overflow:hidden;display:grid;grid-template-rows:1fr auto;border:1px solid #dff1fd;border-radius:12px;background:#fff;color:#021f42}
+html body .advertise-profile .premium-rate-rows span{display:flex;align-items:center;min-height:47px;padding:8px 13px;background:#dff1fd;font-family:Ordinary,system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.18;letter-spacing:normal!important;word-spacing:normal}
+html body .advertise-profile .premium-rate-rows strong{display:block;padding:10px 13px 9px;border-top:1px solid #dbe6f0;font:600 22px/1.1 Ordinary,system-ui,sans-serif;color:#021f42;font-variant-numeric:tabular-nums}
+@media(max-width:640px){html body .advertise-profile .premium-rate-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}html body .advertise-profile .premium-rate-rows span{font-size:15px;padding-inline:10px}html body .advertise-profile .premium-rate-rows strong{font-size:20px;padding-inline:10px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -207,7 +224,7 @@ html body main > .page-head > .wrap,.advertise-profile.wrap{max-width:1120px}
 <section class="wrap prose advertise-profile" dir="ltr">
 <div class="ad-rates-layout">
 <div class="ad-rate-column">
-<h2 id="rates" class="rates-h">Ad rates <small>Effective May 2026</small><a class="dl-pdf" href="ratecard.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a></h2>
+<h2 id="rates" class="rates-h">Ad rates <small>Effective May 2026</small><a class="dl-pdf" href="ratecard.html" target="_blank" rel="noopener"><span>Download</span></a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Ad size</th><th scope="col">1 wk</th><th scope="col">4 wk</th><th scope="col">25 wk</th><th scope="col">50 wk</th></tr></thead>
 <tbody><tr><th scope="row">Full page</th><td>$225</td><td>$220</td><td>$210</td><td>$200</td></tr><tr><th scope="row">1/2 page</th><td>$150</td><td>$140</td><td>$130</td><td>$130</td></tr><tr><th scope="row">1/4 page</th><td>$110</td><td>$105</td><td>$100</td><td>$95</td></tr><tr><th scope="row">Strip+</th><td>$65</td><td>–</td><td>–</td><td>$60</td></tr><tr><th scope="row">Strip</th><td>$55</td><td>–</td><td>–</td><td>–</td></tr></tbody>
@@ -216,7 +233,20 @@ html body main > .page-head > .wrap,.advertise-profile.wrap{max-width:1120px}
 </div>
 <div class="ad-premium-column">
 <h3>Premium placements</h3>
-<ul class="prime"><li><span>Center page spread</span><strong>$490</strong></li><li><span>Back page</span><strong>$325</strong></li><li><span>Page 2</span><strong>$250</strong></li><li><span>Page 3</span><strong>$280</strong></li><li><span>Page 4</span><strong>$240</strong></li><li><span>Page 5</span><strong>$270</strong></li><li><span>Page 6</span><strong>$240</strong></li><li><span>Page 7</span><strong>$265</strong></li><li><span>Page 8</span><strong>$235</strong></li><li><span>Page 9</span><strong>$260</strong></li><li><span>Page 10</span><strong>$230</strong></li><li><span>Page 11</span><strong>$250</strong></li></ul>
+<ul class="premium-rate-rows" aria-label="Premium placement rates">
+<li><span>Center page spread</span><strong>$490</strong></li>
+<li><span>Back page</span><strong>$325</strong></li>
+<li><span>Page 2</span><strong>$250</strong></li>
+<li><span>Page 3</span><strong>$280</strong></li>
+<li><span>Page 4</span><strong>$240</strong></li>
+<li><span>Page 5</span><strong>$270</strong></li>
+<li><span>Page 6</span><strong>$240</strong></li>
+<li><span>Page 7</span><strong>$265</strong></li>
+<li><span>Page 8</span><strong>$235</strong></li>
+<li><span>Page 9</span><strong>$260</strong></li>
+<li><span>Page 10</span><strong>$230</strong></li>
+<li><span>Page 11</span><strong>$250</strong></li>
+</ul>
 </div>
 </div>
 <p class="note feature-callout">Ask about <strong>feature articles, cover stories, campaign opportunities</strong> and more.</p>
