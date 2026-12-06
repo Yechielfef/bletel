@@ -102,6 +102,8 @@ else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_url:h});});</scri
 @media(min-width:641px) and (max-width:1100px) and (orientation:portrait){.book.mock.book-fan .mock-lift{scale:1.12;transform-origin:55% 98%}}
 /* Preserve the floor shadow and hover lift; remove only the group bob. */
 .book.mock.book-fan>.mock-float{animation:none}
+/* The hovered cover reacts individually; do not lift the pack as one image. */
+.hero .book.mock.book-fan:hover .mock-lift{transform:none}
 .hero .book.mock.book-fan>.mock-shadow,.hero .book.mock.book-fan>.mock-contact{
  animation:none;transform:translateX(var(--floor-shift,0%)) scaleX(var(--floor-span,1));
  opacity:var(--floor-strength,1);transition:opacity .25s ease
@@ -298,7 +300,7 @@ const meshData=new Float32Array(data);
 function drawBooklet(canvas, src, link){
 let gl;try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true});}catch(e){gl=null;}
 const vs=`attribute vec4 aPos;attribute vec2 aUV;attribute vec3 aNormal;attribute float aKind;varying vec2 uv;varying vec3 normal;varying float kind;void main(){gl_Position=aPos;uv=aUV;normal=aNormal;kind=aKind;}`;
-const derivatives=gl&&gl.getExtension("OES_standard_derivatives");const fs=(derivatives?"#extension GL_OES_standard_derivatives : enable\n":"")+`precision highp float;uniform sampler2D art;uniform float sampleScale;varying vec2 uv;varying vec3 normal;varying float kind;void main(){vec3 n=normalize(normal);float light=.84+.16*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);vec3 col;if(kind<.5){col=texture2D(art,uv).rgb;float fold=exp(-pow((1.-uv.x)/.013,2.));col*=1.-.025*fold;float sheen=exp(-pow((uv.x*.82+uv.y*.34-.34)/.19,2.))*smoothstep(.0,.12,uv.x)*(1.-smoothstep(.82,1.,uv.x))*.075;col=mix(col,vec3(1.,.99,.96),sheen);float clearcoat=exp(-pow((uv.x*.9+uv.y*.18-.66)/.20,2.))*.16;float softbox=exp(-pow((uv.x*.9+uv.y*.18-.72)/.065,2.))*.085;float gloss=(clearcoat+softbox)*(1.-.22*uv.y)*smoothstep(.03,.14,uv.x)*(1.-smoothstep(.94,1.,uv.x));col=mix(col,vec3(.96,.98,1.),gloss);light=.93+.07*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);}else if(kind<1.5){float phase=uv.y*29.+.063*sin(uv.x*6.283+uv.y*7.)+.034*sin(uv.x*20.+uv.y*11.);float aa=AA_WIDTH;float distanceToSeam=abs(fract(phase+.5)-.5);float seam=(1.-smoothstep(max(.0,.055-aa),.10+aa,distanceToSeam))*(1.-smoothstep(.15,.55,aa));float grain=.008*sin(floor(phase)*2.399)+.004*sin(uv.x*146.);float cutShade=.028*exp(-uv.y*38.)+.023*pow(uv.y,4.);col=vec3(.911,.900,.878)+grain-.115*seam-cutShade;light=.97;}else{col=texture2D(art,vec2(.994+.004*uv.y,uv.x)).rgb;light=mix(.88,.74,smoothstep(.04,1.,uv.y));}gl_FragColor=vec4(col*light,1.);}`;
+const derivatives=gl&&gl.getExtension("OES_standard_derivatives");const fs=(derivatives?"#extension GL_OES_standard_derivatives : enable\n":"")+`precision highp float;uniform sampler2D art;uniform float sampleScale;varying vec2 uv;varying vec3 normal;varying float kind;void main(){vec3 n=normalize(normal);float light=.84+.16*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);vec3 col;if(kind<.5){col=texture2D(art,uv).rgb;float fold=exp(-pow((1.-uv.x)/.013,2.));col*=1.-.025*fold;float sheen=exp(-pow((uv.x*.82+uv.y*.34-.34)/.19,2.))*smoothstep(.0,.12,uv.x)*(1.-smoothstep(.82,1.,uv.x))*.075;col=mix(col,vec3(1.,.99,.96),sheen);float clearcoat=exp(-pow((uv.x*.9+uv.y*.18-.66)/.20,2.))*.16;float softbox=exp(-pow((uv.x*.9+uv.y*.18-.72)/.065,2.))*.085;float gloss=(clearcoat+softbox)*(1.-.22*uv.y)*smoothstep(.03,.14,uv.x)*(1.-smoothstep(.94,1.,uv.x));col=mix(col,vec3(.96,.98,1.),gloss);light=.93+.07*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);}else if(kind<1.5){float phase=uv.y*29.+.063*sin(uv.x*6.283+uv.y*7.)+.034*sin(uv.x*20.+uv.y*11.);float aa=AA_WIDTH;float distanceToSeam=abs(fract(phase+.5)-.5);float seam=(1.-smoothstep(max(.0,.055-aa),.10+aa,distanceToSeam))*(1.-smoothstep(.15,.55,aa));float grain=.008*sin(floor(phase)*2.399)+.004*sin(uv.x*146.);float cutShade=.054*exp(-uv.y*32.)+.040*pow(uv.y,5.);col=vec3(.911,.900,.878)+grain-.115*seam-cutShade;light=.97;}else{col=texture2D(art,vec2(.994+.004*uv.y,uv.x)).rgb;light=mix(.88,.74,smoothstep(.04,1.,uv.y));}gl_FragColor=vec4(col*light,1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src.replace("AA_WIDTH",derivatives?"fwidth(phase)*sampleScale":".06"));gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
 let prog,tex;if(gl){try{prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error("link");gl.useProgram(prog);}catch(e){gl=null;const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;}}
 if(gl){const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,meshData,gl.STATIC_DRAW);let stride=10*4;for(let [name,num,offset] of [['aPos',4,0],['aUV',2,4],['aNormal',3,6],['aKind',1,9]]){let loc=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,num,gl.FLOAT,false,stride,offset*4);}
@@ -338,13 +340,11 @@ const fanPlacements=[[0.7885629,-0.1347908,0.1347908,0.7885629,-162.969152,132.5
 function arrangeFan(){
   const stage=document.querySelector('.book-fan .mock-lift');
   const panels=stage.querySelectorAll('.fan-panel');
+  // Include the visible cut paper and the printed right edge in the
+  // receiver silhouette. The same contour blocks the light on the next booklet.
   const artBoundary=[];
-  const segments=[t=>[t,0],t=>[1,t],t=>[1-t,1],t=>[0,1-t]];
-  for(const edge of segments)for(let i=0;i<32;i++){
-    const [u,v]=edge(i/32);
-    const [px,py]=project(point(u,v,0));
-    artBoundary.push([offsetX+(px-minX)*projectionScale,offsetY+(py-minY)*projectionScale]);
-  }
+  const segments=[s=>[s,0,0],s=>[1,0,s],s=>[1,s,1],s=>[1-s,1,1],s=>[0,1,1-s],s=>[0,1-s,0]];
+  for(const edge of segments)for(let i=0;i<32;i++)artBoundary.push(screenPoint(...edge(i/32)));
   const silhouettes=fanPlacements.map(()=>[]);
   const outlines=fanPlacements.map(([a,b,c,d,x,y],i)=>{
     panels[i].style.setProperty('--fan-placement',`translate(${x/1282*100}%,${y/1400*100}%) matrix(${a},${b},${c},${d},0,0)`);
@@ -378,7 +378,7 @@ function arrangeFan(){
       const cast=svg('g');
       cast.append(
         svg('polygon',{points,transform:'translate(25 12)',fill:'#020b16','fill-opacity':caster===0?.31:.27,filter:`url(#${softId})`}),
-        svg('polygon',{points,transform:'translate(8 5)',fill:'#020b16','fill-opacity':caster===0?.26:.22,filter:`url(#${filterId})`})
+        svg('polygon',{points,transform:'translate(8 5)',fill:'#020b16','fill-opacity':caster===0?.32:.27,filter:`url(#${filterId})`})
       );
       silhouettes[caster].push(cast);
       clipped.append(cast);
@@ -418,19 +418,29 @@ function arrangeFan(){
     setFloor(contact,100*(tip-.57)/.26,.94+.17*(width-1),.62+.31*lift);
   }
   const pivot=fanPlacements.map(([a,b,c,d,x,y])=>[a*u+c*v+x,b*u+d*v+y]);
-  const sway=[
-    {angle:.65,bias:0,y:8,x:3,phase:.38},
-    {angle:1.25,bias:-.12,y:13,x:5,phase:2.37},
-    {angle:1.85,bias:-1.2,y:17,x:6,phase:4.47}
-  ];
+  const desktopPointer=matchMedia('(any-hover:hover) and (any-pointer:fine)');
+  let targetX=0,targetY=0,followX=0,followY=0,hoverCover=-1;
+  holder.addEventListener('pointermove',event=>{
+    if(!desktopPointer.matches||(event.pointerType!=='mouse'&&event.pointerType!=='pen'))return;
+    const hit=event.target.closest('.fan-link');
+    if(!hit)return;
+    hoverCover=[...panels].indexOf(hit.closest('.fan-panel'));
+    const box=holder.getBoundingClientRect();
+    targetX=clamp((event.clientX-box.left)/box.width*2-1,-1,1);
+    targetY=clamp((event.clientY-box.top)/box.height*2-1,-1,1);
+  },{passive:true});
+  holder.addEventListener('pointerleave',()=>{targetX=targetY=0;hoverCover=-1;},{passive:true});
   function applyMotion(seconds, ramp=1){
     const wave=seconds*2*Math.PI/5.8;
     let lowest=[0,-Infinity],left=Infinity,right=-Infinity;
     fanPlacements.forEach(([a,b,c,d,x,y],i)=>{
       const [px,py]=pivot[i], phase=wave+[.25,1.1,1.85][i];
-      const radians=([.62,1.95,2.75][i]*Math.sin(phase)+[0,-.7,-2.2][i])*Math.PI/180*ramp;
+      const gain=i===0?1:(i===hoverCover ? .78 : .26);
+      const radians=(([1.55,2.16,2.75][i]*Math.sin(phase)+[0,-.7,-2.35][i])*ramp
+          +followX*gain*1.6)*Math.PI/180;
       const co=Math.cos(radians),si=Math.sin(radians);
-      const dx=px-co*px+si*py,dy=py-si*px-co*py+Math.sin(phase)*[4,6,8][i]*ramp;
+      const dx=px-co*px+si*py+followX*gain*15;
+      const dy=py-si*px-co*py+Math.sin(phase-.42)*[13,7,8][i]*ramp+followY*gain*12;
       const startX=co*x-si*y+dx,startY=si*x+co*y+dy;
       panels[i].style.setProperty('--fan-placement',`translate(${startX/1282*100}%,${startY/1400*100}%) matrix(${co*a-si*b},${si*a+co*b},${co*c-si*d},${si*c+co*d},0,0)`);
       for(const shape of silhouettes[i])shape.setAttribute('transform',`matrix(${co} ${si} ${-si} ${co} ${dx} ${dy})`);
@@ -452,6 +462,8 @@ function arrangeFan(){
     if(!last||now-last>=29){
       elapsed+=last?Math.min(75,now-last):0;
       last=now;
+      followX+=(targetX-followX)*.18;
+      followY+=(targetY-followY)*.18;
       applyMotion(elapsed/1000,Math.min(1,elapsed/650));
     }
     frame=requestAnimationFrame(tick);
@@ -461,7 +473,7 @@ function arrangeFan(){
       cancelAnimationFrame(frame);
       frame=0;
       last=0;
-      if(reduced.matches){elapsed=0;applyMotion(0,0);}
+      if(reduced.matches){elapsed=0;targetX=targetY=followX=followY=0;hoverCover=-1;applyMotion(0,0);}
     }else if(!frame)frame=requestAnimationFrame(tick);
   }
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(stage);
