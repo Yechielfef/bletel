@@ -499,5 +499,19 @@ archiveIssues().then(showIssues);
 </style><style id="booklet-phone-lower">
 /* Nudge the full booklet and anchored shadows down on phones only. */
 @media(max-width:480px){html body .hero .book.mock{top:calc(clamp(10px,1.4vw,24px) - 8px)}}
-</style></body>
+</style><style id="phone-portrait-tablet-layout">
+@media(max-width:640px){
+  html body main > .hero{min-height:0!important;padding:36px 0 45px!important}
+  html body main > .hero .hero-grid{gap:0!important;text-align:center}
+  html body main > .hero h1{font-size:clamp(29px,9.65vw,51px)!important;line-height:1!important;letter-spacing:-.027em!important;width:100%!important;margin:0 auto 16px!important;padding:0 0 .12em!important}
+  html body main > .hero h1 .mbr{display:none}
+  html body main > .hero h1 .mbr:nth-of-type(2){display:inline}
+  html body main > .hero .lede.tw{margin:0 auto 19px!important;max-width:min(100%,390px)!important;font-size:13px!important;line-height:1.35!important}
+  html body main > .hero .book.mock{margin:0 auto 27px!important}
+  html body main > .hero .book.mock .live-booklet{height:min(354px,80vw)!important}
+  html body main > .hero .btns{flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;width:auto!important;max-width:none!important;gap:10px!important;margin:0 auto!important}
+  html body main > .hero .btns .btn{width:auto!important;min-width:0!important;height:47px!important;padding-inline:clamp(10px,3.65vw,20px)!important;font-size:14px!important;white-space:nowrap}
+}
+</style>
+</body>
 </html>
