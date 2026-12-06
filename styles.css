@@ -1283,3 +1283,28 @@ html body .stats .ticker i.tleaf::after{
   border-radius:50%;
   background:#8cbdde;
 }
+
+/* Render one solid rule, rather than browser-drawn underlines that can split at spaces. */
+html body .about-contact .about-call,
+html body .edition-profile .edition-actions .edition-call{
+  position:relative;
+  text-decoration:none!important;
+}
+html body .about-contact .about-call::after,
+html body .edition-profile .edition-actions .edition-call::after{
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  bottom:10px;
+  height:1px;
+  background:currentColor;
+  pointer-events:none;
+}
+html body .advertise-profile .prod-row .prod-go{
+  align-self:flex-start;
+  max-width:100%;
+  color:#021f42!important;
+  text-decoration:none!important;
+  border-bottom:1px solid #8cbdde;
+  padding-bottom:2px;
+}

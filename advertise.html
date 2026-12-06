@@ -26,7 +26,7 @@ else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_url:h});});</scri
 <link href="img/icon-2-512.png?v=9" rel="icon" sizes="512x512" type="image/png"/>
 
 <link as="font" crossorigin="" href="/fonts/Ordinary-Bold.woff2" rel="preload" type="font/woff2"/>
-<link href="styles.css?v=209" rel="stylesheet"/>
+<link href="styles.css?v=210" rel="stylesheet"/>
 <style>
 /* Short page headers use the home blues as a wash, not a squeezed spotlight. */
 html body main > .page-head{
@@ -207,6 +207,88 @@ html body .advertise-profile .premium-rate-rows span{display:flex;align-items:ce
 html body .advertise-profile .premium-rate-rows strong{display:block;padding:10px 13px 9px;border-top:1px solid #dbe6f0;font:600 22px/1.1 Ordinary,system-ui,sans-serif;color:#021f42;font-variant-numeric:tabular-nums}
 @media(max-width:640px){html body .advertise-profile .premium-rate-rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}html body .advertise-profile .premium-rate-rows span{font-size:15px;padding-inline:10px}html body .advertise-profile .premium-rate-rows strong{font-size:20px;padding-inline:10px}}
 </style>
+<style id="lighter-advertise">
+/* Keep the existing layout; add breathing room, not tracking. */
+html body .advertise-profile.wrap{padding-top:37px;padding-bottom:66px}
+html body .advertise-profile .rates-h{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;column-gap:12px;margin-bottom:16px}
+html body .advertise-profile :is(h2,h3){font-weight:600}
+html body .advertise-profile .rates-h small{font-family:Poppins,Ordinary,sans-serif}
+html body .advertise-profile .rates-h .dl-pdf{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;line-height:1.15;min-height:44px;white-space:nowrap;color:#021f42!important}
+html body .advertise-profile .rates-h .dl-pdf svg{width:17px;height:17px;flex:none}
+html body .advertise-profile .rates-h .dl-pdf span{position:relative;text-decoration:none;padding-block:2px 4px}
+html body .advertise-profile .rates-h .dl-pdf span::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:currentColor}
+html body .advertise-profile .rates-h .dl-pdf:hover span::after{background:#8cbdde;height:2px}
+html body .advertise-profile .table-wrap{border-color:#dff1fd}
+html body .advertise-profile .table-wrap :is(th,td){padding-block:14px}
+html body .advertise-profile .table-wrap tbody tr:not(:last-child) :is(td,th){border-bottom-color:#dff1fd!important}
+html body .advertise-profile .ad-rates-layout{gap:30px}
+html body .advertise-profile ul.prime.prime-extra{gap:13px;margin-top:20px}
+html body .advertise-profile ul.prime.prime-extra li{padding:13px 15px}
+html body .advertise-profile .ad-premium-column{padding-top:26px;border-top-color:#dff1fd}
+html body .advertise-profile .ad-premium-column h3{margin-bottom:14px}
+html body .advertise-profile .premium-rate-rows{gap:16px}
+html body .advertise-profile .premium-rate-rows span{padding:11px 15px}
+html body .advertise-profile .premium-rate-rows strong{padding:13px 15px;border-top-color:#dff1fd}
+html body .advertise-profile .feature-callout{margin-top:25px;padding:16px 18px;border-inline-start-color:#8cbdde}
+html body .advertise-profile h2:not(.rates-h){border-top-color:#dff1fd;margin-top:43px;margin-bottom:20px;padding-top:30px}
+html body .advertise-profile .sizes2{gap:16px}
+html body .advertise-profile .sizes2 .pgw{background:#fff!important;padding:23px 19px 19px}
+html body .advertise-profile .sizes2 .pg{box-shadow:0 1px 5px rgba(2,31,66,.14)!important}
+html body .advertise-profile .sizes2 .sz-cap{border-top-color:#dff1fd!important}
+html body .advertise-profile .tl-wrap .tl{gap:15px}
+html body .advertise-profile .tl-step{padding:19px;min-height:108px}
+html body .advertise-profile .tl-step .tl-badge{top:16px;right:17px}
+html body .advertise-profile .prod-row{gap:20px}
+html body .advertise-profile .prod-row a.prod{border-color:#dff1fd}
+html body .advertise-profile .prod-txt{padding:19px 21px 23px}
+html body .advertise-profile a:focus-visible{outline-color:#021f42}
+@media(max-width:640px){
+ html body .advertise-profile.wrap{padding-top:26px;padding-bottom:46px}
+ html body .advertise-profile .rates-h{column-gap:8px;margin-bottom:12px}
+ html body .advertise-profile .rates-h .dl-pdf{gap:5px;font-size:13px}
+ html body .advertise-profile .rates-h .dl-pdf svg{width:15px;height:15px}
+ html body .advertise-profile .table-wrap :is(th,td){padding-block:12px}
+ html body .advertise-profile .ad-rates-layout{gap:25px}
+ html body .advertise-profile ul.prime.prime-extra{gap:9px;margin-top:16px}
+ html body .advertise-profile ul.prime.prime-extra li{padding:11px 10px}
+ html body .advertise-profile .ad-premium-column{padding-top:22px}
+ html body .advertise-profile .premium-rate-rows,.advertise-profile .sizes2{gap:12px}
+ html body .advertise-profile .premium-rate-rows span{padding:10px 12px}
+ html body .advertise-profile .premium-rate-rows strong{padding:12px}
+ html body .advertise-profile .feature-callout{margin-top:21px;padding:13px 14px}
+ html body .advertise-profile h2:not(.rates-h){margin-top:33px;margin-bottom:16px;padding-top:23px}
+ html body .advertise-profile .sizes2 .pgw{padding:17px 14px 15px}
+ html body .advertise-profile .tl-wrap .tl{gap:12px}
+ html body .advertise-profile .tl-step{padding:14px 15px;min-height:93px}
+ html body .advertise-profile .tl-step .tl-badge{top:12px;right:15px}
+ html body .advertise-profile .prod-txt{padding:16px 16px 19px}
+}
+@media(max-width:365px){
+ html body .advertise-profile .rates-h{grid-template-columns:1fr auto;row-gap:2px}
+ html body .advertise-profile .rates-h .dl-pdf{grid-area:1/2/3/3}
+ html body .advertise-profile .rates-h small{grid-row:2}
+}
+
+</style>
+<style id="quiet-advertising-deadlines">
+/* One quiet, consistent treatment for all three advertising milestones. */
+html body .advertise-profile .tl-wrap .tl-step{
+  --step-ink:#021f42;
+  background:#fff;
+  border:1px solid #dff1fd;
+  box-shadow:none;
+}
+html body .advertise-profile .tl-wrap .tl-step .tl-badge{
+  background:transparent!important;
+  color:#8cbdde!important;
+}
+html body .advertise-profile .tl-wrap .tl-step .tl-lab,
+html body .advertise-profile .tl-wrap .tl-step .tl-txt :is(strong,small){
+  color:#021f42!important;
+}
+html body .advertise-profile .tl-wrap .tl-step.tl-late .tl-txt small{color:#a52830!important;}
+html body .advertise-profile .tl-wrap .tl-step .tl-lab{color:#8cbdde!important;}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -224,7 +306,7 @@ html body .advertise-profile .premium-rate-rows strong{display:block;padding:10p
 <section class="wrap prose advertise-profile" dir="ltr">
 <div class="ad-rates-layout">
 <div class="ad-rate-column">
-<h2 id="rates" class="rates-h">Ad rates <small>Effective May 2026</small><a class="dl-pdf" href="ratecard.html" target="_blank" rel="noopener"><span>Download</span></a></h2>
+<h2 id="rates" class="rates-h">Ad rates <small>Effective May 2026</small><a class="dl-pdf" href="Bletel_Rate_Card.pdf?v=13" download="Bletel_Rate_Card.pdf" aria-label="Download rate card PDF"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg><span>Download</span></a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Ad size</th><th scope="col">1 wk</th><th scope="col">4 wk</th><th scope="col">25 wk</th><th scope="col">50 wk</th></tr></thead>
 <tbody><tr><th scope="row">Full page</th><td>$225</td><td>$220</td><td>$210</td><td>$200</td></tr><tr><th scope="row">1/2 page</th><td>$150</td><td>$140</td><td>$130</td><td>$130</td></tr><tr><th scope="row">1/4 page</th><td>$110</td><td>$105</td><td>$100</td><td>$95</td></tr><tr><th scope="row">Strip+</th><td>$65</td><td>–</td><td>–</td><td>$60</td></tr><tr><th scope="row">Strip</th><td>$55</td><td>–</td><td>–</td><td>–</td></tr></tbody>
@@ -251,7 +333,7 @@ html body .advertise-profile .premium-rate-rows strong{display:block;padding:10p
 </div>
 <p class="note feature-callout">Ask about <strong>feature articles, cover stories, campaign opportunities</strong> and more.</p>
 <h2 id="sizes">Ad sizes</h2>
-<ul class="sizes2"><li><div class="pgw"><div class="pg pg-full"><i class="on"></i></div></div><div class="sz-cap"><strong>Full page</strong><span class="sz-b">with bleed</span><span class="sz-d">5.5″ × 8.5″</span></div></li><li><div class="pgw"><div class="pg pg-center"><i class="on"></i><i class="on"></i></div></div><div class="sz-cap"><strong>Center page</strong><span class="sz-b">with bleed</span><span class="sz-d">11″ × 8.5″</span></div></li><li><div class="pgw"><div class="pg pg-half"><i class="on"></i><i class=""></i></div></div><div class="sz-cap"><strong>1/2 page</strong><span class="sz-b">no bleed</span><span class="sz-d">5″ × 4″</span></div></li><li><div class="pgw"><div class="pg pg-halft"><i class="on"></i><i class=""></i></div></div><div class="sz-cap"><strong>1/2 page tall</strong><span class="sz-b">no bleed</span><span class="sz-d">2.5″ × 8″</span></div></li><li><div class="pgw"><div class="pg pg-qw"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div><div class="sz-cap"><strong>1/4 page</strong><span class="sz-b">no bleed</span><span class="sz-d">5″ × 2″</span></div></li><li><div class="pgw"><div class="pg pg-qt"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></div><div class="sz-cap"><strong>1/4 page tall</strong><span class="sz-b">no bleed</span><span class="sz-d">2.5″ × 4″</span></div></li><li><div class="pgw"><div class="pg pg-s8"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div><div class="sz-cap"><strong>Strip+</strong><span class="sz-b">no bleed</span><span class="sz-d">5″ × 1″</span></div></li><li><div class="pgw"><div class="pg pg-s16"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div><div class="sz-cap"><strong>Strip</strong><span class="sz-b">no bleed</span><span class="sz-d">5″ × 0.5″</span></div></li></ul>
+<ul class="sizes2"><li><div class="pgw"><div class="pg pg-full"><i class="on"></i></div></div><div class="sz-cap"><strong>Full page</strong><span class="sz-b">with bleed</span><span class="sz-d">5.5&quot; × 8.5&quot;</span></div></li><li><div class="pgw"><div class="pg pg-center"><i class="on"></i><i class="on"></i></div></div><div class="sz-cap"><strong>Center page</strong><span class="sz-b">with bleed</span><span class="sz-d">11&quot; × 8.5&quot;</span></div></li><li><div class="pgw"><div class="pg pg-half"><i class="on"></i><i class=""></i></div></div><div class="sz-cap"><strong>1/2 page</strong><span class="sz-b">no bleed</span><span class="sz-d">5&quot; × 4&quot;</span></div></li><li><div class="pgw"><div class="pg pg-halft"><i class="on"></i><i class=""></i></div></div><div class="sz-cap"><strong>1/2 page tall</strong><span class="sz-b">no bleed</span><span class="sz-d">2.5&quot; × 8&quot;</span></div></li><li><div class="pgw"><div class="pg pg-qw"><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div><div class="sz-cap"><strong>1/4 page</strong><span class="sz-b">no bleed</span><span class="sz-d">5&quot; × 2&quot;</span></div></li><li><div class="pgw"><div class="pg pg-qt"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i></div></div><div class="sz-cap"><strong>1/4 page tall</strong><span class="sz-b">no bleed</span><span class="sz-d">2.5&quot; × 4&quot;</span></div></li><li><div class="pgw"><div class="pg pg-s8"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div><div class="sz-cap"><strong>Strip+</strong><span class="sz-b">no bleed</span><span class="sz-d">5&quot; × 1&quot;</span></div></li><li><div class="pgw"><div class="pg pg-s16"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div><div class="sz-cap"><strong>Strip</strong><span class="sz-b">no bleed</span><span class="sz-d">5&quot; × 0.5&quot;</span></div></li></ul>
 <h2 id="deadlines">Advertising deadline</h2>
 <div class="tl-wrap">
 <ol class="tl">
