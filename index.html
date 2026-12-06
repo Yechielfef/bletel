@@ -98,8 +98,20 @@ else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_url:h});});</scri
 .book.mock.book-fan .mock-lift{overflow:hidden;contain:paint}
 @media(min-width:1024px) and (orientation:landscape){.book.mock.book-fan .mock-lift{scale:1.10;transform-origin:55% 98%}}
 @media(max-width:640px){.book.mock.book-fan .mock-lift{scale:1.05;transform-origin:55% 98%}}
+@media(min-width:1024px) and (max-width:1180px) and (orientation:landscape){.book.mock.book-fan .mock-lift{scale:1.14}}
+@media(min-width:641px) and (max-width:1100px) and (orientation:portrait){.book.mock.book-fan .mock-lift{scale:1.12;transform-origin:55% 98%}}
 /* Preserve the floor shadow and hover lift; remove only the group bob. */
 .book.mock.book-fan>.mock-float{animation:none}
+.hero .book.mock.book-fan>.mock-shadow,.hero .book.mock.book-fan>.mock-contact{
+ animation:none;transform:translateX(var(--floor-shift,0%)) scaleX(var(--floor-span,1));
+ opacity:var(--floor-strength,1);transition:opacity .25s ease
+}
+.hero .book.mock.book-fan:hover>.mock-shadow,.hero .book.mock.book-fan:hover>.mock-contact{
+ opacity:calc(var(--floor-strength,1) * .75)
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .book.mock.book-fan>.mock-shadow,.hero .book.mock.book-fan>.mock-contact{transition:none}
+}
 .book.mock .fan-panel{position:absolute;inset:0;display:block;transform-origin:0 0;transform:var(--fan-placement,none)}
 .book.mock .fan-panel:nth-child(1){position:relative;z-index:5}
 .book.mock .fan-panel:nth-child(2){z-index:3;filter:brightness(.97)}
@@ -286,7 +298,7 @@ const meshData=new Float32Array(data);
 function drawBooklet(canvas, src, link){
 let gl;try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true});}catch(e){gl=null;}
 const vs=`attribute vec4 aPos;attribute vec2 aUV;attribute vec3 aNormal;attribute float aKind;varying vec2 uv;varying vec3 normal;varying float kind;void main(){gl_Position=aPos;uv=aUV;normal=aNormal;kind=aKind;}`;
-const derivatives=gl&&gl.getExtension("OES_standard_derivatives");const fs=(derivatives?"#extension GL_OES_standard_derivatives : enable\n":"")+`precision highp float;uniform sampler2D art;uniform float sampleScale;varying vec2 uv;varying vec3 normal;varying float kind;void main(){vec3 n=normalize(normal);float light=.84+.16*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);vec3 col;if(kind<.5){col=texture2D(art,uv).rgb;float fold=exp(-pow((1.-uv.x)/.013,2.));col*=1.-.025*fold;float sheen=exp(-pow((uv.x*.82+uv.y*.34-.34)/.19,2.))*smoothstep(.0,.12,uv.x)*(1.-smoothstep(.82,1.,uv.x))*.075;col=mix(col,vec3(1.,.99,.96),sheen);float clearcoat=exp(-pow((uv.x*.9+uv.y*.18-.66)/.20,2.))*.16;float softbox=exp(-pow((uv.x*.9+uv.y*.18-.72)/.065,2.))*.085;float gloss=(clearcoat+softbox)*(1.-.22*uv.y)*smoothstep(.03,.14,uv.x)*(1.-smoothstep(.94,1.,uv.x));col=mix(col,vec3(.96,.98,1.),gloss);light=.93+.07*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);}else if(kind<1.5){float phase=uv.y*5.;float aa=AA_WIDTH;float line=smoothstep(.08-aa,.22+aa,abs(fract(phase)-.5));float fade=smoothstep(.25,.7,aa);col=mix(mix(vec3(.82,.81,.79),vec3(.96,.955,.94),line),vec3(.905,.895,.875),fade);light=.95;}else{col=texture2D(art,vec2(.994+.004*uv.y,uv.x)).rgb;light=mix(.88,.74,smoothstep(.04,1.,uv.y));}gl_FragColor=vec4(col*light,1.);}`;
+const derivatives=gl&&gl.getExtension("OES_standard_derivatives");const fs=(derivatives?"#extension GL_OES_standard_derivatives : enable\n":"")+`precision highp float;uniform sampler2D art;uniform float sampleScale;varying vec2 uv;varying vec3 normal;varying float kind;void main(){vec3 n=normalize(normal);float light=.84+.16*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);vec3 col;if(kind<.5){col=texture2D(art,uv).rgb;float fold=exp(-pow((1.-uv.x)/.013,2.));col*=1.-.025*fold;float sheen=exp(-pow((uv.x*.82+uv.y*.34-.34)/.19,2.))*smoothstep(.0,.12,uv.x)*(1.-smoothstep(.82,1.,uv.x))*.075;col=mix(col,vec3(1.,.99,.96),sheen);float clearcoat=exp(-pow((uv.x*.9+uv.y*.18-.66)/.20,2.))*.16;float softbox=exp(-pow((uv.x*.9+uv.y*.18-.72)/.065,2.))*.085;float gloss=(clearcoat+softbox)*(1.-.22*uv.y)*smoothstep(.03,.14,uv.x)*(1.-smoothstep(.94,1.,uv.x));col=mix(col,vec3(.96,.98,1.),gloss);light=.93+.07*max(dot(n,normalize(vec3(-.35,.5,1.))),0.);}else if(kind<1.5){float phase=uv.y*29.+.063*sin(uv.x*6.283+uv.y*7.)+.034*sin(uv.x*20.+uv.y*11.);float aa=AA_WIDTH;float distanceToSeam=abs(fract(phase+.5)-.5);float seam=(1.-smoothstep(max(.0,.055-aa),.10+aa,distanceToSeam))*(1.-smoothstep(.15,.55,aa));float grain=.008*sin(floor(phase)*2.399)+.004*sin(uv.x*146.);float cutShade=.028*exp(-uv.y*38.)+.023*pow(uv.y,4.);col=vec3(.911,.900,.878)+grain-.115*seam-cutShade;light=.97;}else{col=texture2D(art,vec2(.994+.004*uv.y,uv.x)).rgb;light=mix(.88,.74,smoothstep(.04,1.,uv.y));}gl_FragColor=vec4(col*light,1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src.replace("AA_WIDTH",derivatives?"fwidth(phase)*sampleScale":".06"));gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s;}
 let prog,tex;if(gl){try{prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vs));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error("link");gl.useProgram(prog);}catch(e){gl=null;const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;}}
 if(gl){const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,meshData,gl.STATIC_DRAW);let stride=10*4;for(let [name,num,offset] of [['aPos',4,0],['aUV',2,4],['aNormal',3,6],['aKind',1,9]]){let loc=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,num,gl.FLOAT,false,stride,offset*4);}
@@ -300,7 +312,7 @@ const observer=new ResizeObserver(()=>{if(image.complete&&image.naturalWidth)ren
 function renderCPU(){
  const ctx=canvas.getContext('2d');if(!ctx){const flat=document.createElement('img');flat.className=canvas.className;flat.src=image.src;flat.alt='';flat.style.aspectRatio='1282/1400';canvas.replaceWith(flat);if(canvas.id==='booklet-mesh'){window.bookletRenderMode='image';window.bookletMeshReady=true;}return;}const ratio=renderRatio();canvas.width=Math.round(canvas.clientWidth*ratio);canvas.height=Math.round(canvas.clientHeight*ratio);ctx.scale(canvas.width/1282,canvas.height/1400);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
  const cpuPoint=screenPoint;
- function cut(map){ctx.beginPath();for(let i=0;i<=100;i++){const p=cpuPoint(...map(i/100,0));i?ctx.lineTo(...p):ctx.moveTo(...p);}for(let i=100;i>=0;i--)ctx.lineTo(...cpuPoint(...map(i/100,1)));ctx.closePath();ctx.fillStyle='#dedbd6';ctx.fill();const cutA=cpuPoint(...map(.5,0)),cutB=cpuPoint(...map(.5,1)),cutPixels=Math.hypot(cutB[0]-cutA[0],cutB[1]-cutA[1])*canvas.clientWidth/1282*(devicePixelRatio||1);if(cutPixels<8)return;ctx.save();ctx.globalAlpha=Math.min(1,(cutPixels-8)/8);for(let t=0;t<5;t++){ctx.beginPath();for(let i=0;i<=100;i++){const p=cpuPoint(...map(i/100,(t+.5)/5));i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.strokeStyle='#a6a29a';ctx.lineWidth=.85;ctx.stroke();}ctx.restore();}
+ function cut(map){ctx.beginPath();for(let i=0;i<=100;i++){const p=cpuPoint(...map(i/100,0));i?ctx.lineTo(...p):ctx.moveTo(...p);}for(let i=100;i>=0;i--)ctx.lineTo(...cpuPoint(...map(i/100,1)));ctx.closePath();ctx.fillStyle='#dedbd6';ctx.fill();const cutA=cpuPoint(...map(.5,0)),cutB=cpuPoint(...map(.5,1)),cutPixels=Math.hypot(cutB[0]-cutA[0],cutB[1]-cutA[1])*canvas.clientWidth/1282*(devicePixelRatio||1);const visiblePixels=cutPixels*(window.visualViewport?.scale||1);if(visiblePixels<18)return;ctx.save();ctx.globalAlpha=Math.min(.6,(visiblePixels-18)/42);for(let t=1;t<29;t++){ctx.beginPath();for(let i=0;i<=100;i++){const u=i/100,wrinkle=(.052*Math.sin(u*6.283+t*.22)+.026*Math.sin(u*20.+t*.40))/29;const p=cpuPoint(...map(u,t/29+wrinkle));i?ctx.lineTo(...p):ctx.moveTo(...p);}ctx.strokeStyle=t%5===0?'#9a958a':'#b7b1a5';ctx.lineWidth=.43;ctx.stroke();}ctx.restore();}
  cut((u,t)=>[u,0,t]);cut((u,t)=>[u,1,t]);cut((v,t)=>[0,v,t]);
  const gloss=document.createElement('canvas');gloss.width=image.width;gloss.height=image.height;const gx=gloss.getContext('2d');gx.drawImage(image,0,0);const shine=gx.createLinearGradient(0,0,image.width*.82,image.height*.34);shine.addColorStop(0,'rgba(255,252,245,0)');shine.addColorStop(.16,'rgba(255,252,245,.015)');shine.addColorStop(.34,'rgba(255,252,245,.07)');shine.addColorStop(.52,'rgba(255,252,245,.015)');shine.addColorStop(.72,'rgba(255,252,245,0)');shine.addColorStop(1,'rgba(255,252,245,0)');gx.fillStyle=shine;gx.fillRect(0,0,gloss.width,gloss.height);const coat=gx.createLinearGradient(0,0,image.width*.96,image.height*.18);coat.addColorStop(0,'rgba(245,250,255,0)');coat.addColorStop(.35,'rgba(245,250,255,.015)');coat.addColorStop(.52,'rgba(245,250,255,.09)');coat.addColorStop(.66,'rgba(245,250,255,.21)');coat.addColorStop(.74,'rgba(245,250,255,.13)');coat.addColorStop(.9,'rgba(245,250,255,.025)');coat.addColorStop(1,'rgba(245,250,255,0)');gx.fillStyle=coat;gx.fillRect(0,0,gloss.width,gloss.height);
  let tris=[];for(let i=0;i<data.length;i+=30){let tri=[];for(let k=0;k<3;k++){let q=data.slice(i+k*10,i+k*10+10);tri.push({x:(q[0]/q[3]+1)*641,y:(1-q[1]/q[3])*700,z:q[3],u:q[4],v:q[5],kind:q[9]});}tris.push(tri);}tris.sort((a,b)=>b.reduce((s,p)=>s+p.z,0)-a.reduce((s,p)=>s+p.z,0));
@@ -378,6 +390,33 @@ function arrangeFan(){
   // Give every booklet a separate sway around its lower-right binding.
   // Cast shadows and receiver clips follow the same transform, so nothing spills.
   const [u,v]=window.bookletMeshScreenCorners[2];
+  const holder=stage.closest('.book-fan');
+  const ground=holder.querySelector('.mock-shadow'),contact=holder.querySelector('.mock-contact');
+  const xs=outlines.flat().map(([x])=>x);
+  const restLeft=Math.min(...xs),restRight=Math.max(...xs);
+  let liftScale=1;
+  function measureLift(){liftScale=parseFloat(getComputedStyle(stage).scale)||1;}
+  measureLift();
+  window.addEventListener('resize',measureLift,{passive:true});
+  const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+  function setFloor(el,shift,span,strength){
+    el.style.setProperty('--floor-shift',shift.toFixed(2)+'%');
+    el.style.setProperty('--floor-span',span.toFixed(3));
+    el.style.setProperty('--floor-strength',strength.toFixed(3));
+  }
+  function matchFloor(lowest,left,right){
+    const center=px=>.55+(px/1282-.55)*liftScale;
+    const delta=px=>px/1282*liftScale;
+    // Keep the tight contact shadow underneath the lowest booklet tip.
+    // The soft edge spreads a little as the fan opens and gets weaker as it lifts.
+    const tip=center(lowest[0])+ .032;
+    const width=clamp((right-left)/(restRight-restLeft),.82,1.13);
+    const spreadMid=delta((right+left-restRight-restLeft)/2);
+    const heel=1-(1-lowest[1]/1400)*liftScale;
+    const lift=clamp((heel-.94)/.035,0,1);
+    setFloor(ground,100*((tip-.57)*.48+spreadMid*.52)/.92,width*(1.05-.055*lift),.78+.17*lift);
+    setFloor(contact,100*(tip-.57)/.26,.94+.17*(width-1),.62+.31*lift);
+  }
   const pivot=fanPlacements.map(([a,b,c,d,x,y])=>[a*u+c*v+x,b*u+d*v+y]);
   const sway=[
     {angle:.65,bias:0,y:8,x:3,phase:.38},
@@ -386,17 +425,25 @@ function arrangeFan(){
   ];
   function applyMotion(seconds, ramp=1){
     const wave=seconds*2*Math.PI/5.8;
+    let lowest=[0,-Infinity],left=Infinity,right=-Infinity;
     fanPlacements.forEach(([a,b,c,d,x,y],i)=>{
-      const q=sway[i], [px,py]=pivot[i], phase=wave+q.phase;
-      const radians=(q.bias+q.angle*Math.sin(phase))*Math.PI/180*ramp;
+      const [px,py]=pivot[i], phase=wave+[.25,1.1,1.85][i];
+      const radians=([.62,1.95,2.75][i]*Math.sin(phase)+[0,-.7,-2.2][i])*Math.PI/180*ramp;
       const co=Math.cos(radians),si=Math.sin(radians);
-      const dx=px-co*px+si*py+(Math.sin(phase+.55)-(i===2?1:0))*q.x*ramp;
-      const dy=py-si*px-co*py+Math.sin(phase-1.12)*q.y*ramp;
+      const dx=px-co*px+si*py,dy=py-si*px-co*py+Math.sin(phase)*[4,6,8][i]*ramp;
       const startX=co*x-si*y+dx,startY=si*x+co*y+dy;
       panels[i].style.setProperty('--fan-placement',`translate(${startX/1282*100}%,${startY/1400*100}%) matrix(${co*a-si*b},${si*a+co*b},${co*c-si*d},${si*c+co*d},0,0)`);
       for(const shape of silhouettes[i])shape.setAttribute('transform',`matrix(${co} ${si} ${-si} ${co} ${dx} ${dy})`);
+      for(const [cu,cv] of screenCorners){
+        const wx=(co*a-si*b)*cu+(co*c-si*d)*cv+startX;
+        const wy=(si*a+co*b)*cu+(si*c+co*d)*cv+startY;
+        if(wy>lowest[1])lowest=[wx,wy];
+        left=Math.min(left,wx);right=Math.max(right,wx);
+      }
     });
+    matchFloor(lowest,left,right);
   }
+  applyMotion(0,0);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let frame=0,last=0,elapsed=0,visible=false;
   function tick(now){
