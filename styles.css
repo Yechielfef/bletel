@@ -1166,3 +1166,120 @@ html body .hero .bet3d.b5{left:48%!important;right:auto!important;top:2%!importa
   html body .site-head .nav a[aria-current="page"] .en::after{opacity:1}
   html body .site-head .nav a:focus-visible{outline:2px solid #b8dcf6;outline-offset:-2px}
 }
+
+/* Bletel interior palette: navy & white as the base, pale blue fills, sky blue accents. */
+html body .about-reach,
+html body .contact-profile .contact-subscribe,
+html body .edition-profile .edition-deadline,
+html body .advertise-profile .feature-callout{
+  background:#dff1fd;
+}
+html body .about-reach,
+html body .contact-profile .contact-subscribe{
+  border-top-color:#8cbdde;
+}
+html body .edition-profile .edition-deadline,
+html body .advertise-profile .feature-callout{
+  border-inline-start-color:#8cbdde;
+}
+html body .contact-profile .contact-subscribe:hover{background:#dff1fd;box-shadow:inset 0 0 0 1px #8cbdde}
+html body .advertise-profile .rates-h .dl-pdf{background:#8cbdde;border-color:#8cbdde}
+html body .advertise-profile .rates-h .dl-pdf:hover{background:#dff1fd}
+html body .advertise-profile .table-wrap thead th{background:#dff1fd!important}
+html body .advertise-profile .table-wrap tbody tr:nth-child(even) :is(td,th){background:#fff!important}
+html body .advertise-profile .table-wrap tbody tr:not(:last-child) :is(td,th){border-bottom-color:#dbe6f0!important}
+html body .advertise-profile .sizes2 li,
+html body .advertise-profile .prod-row a.prod{background:#fff}
+html body .advertise-profile .sizes2 .pgw{background:#dff1fd!important}
+html body .advertise-profile .sizes2 .sz-cap{border-top-color:#dbe6f0!important}
+@media(min-width:861px){html body .site-head .nav a::after{background:#8cbdde}}
+@media(max-width:860px){html body .site-head .nav a .en::after{background:#8cbdde}}
+/* Raise the visible letterforms, not the tappable boxes. */
+html body .about-contact .about-submit{padding-bottom:2.5px}
+html body .edition-profile .edition-actions .edition-submit{padding-bottom:1.5px}
+html body .advertise-profile ul.prime.prime-extra li > :is(span,strong){transform:translateY(-1.75px)}
+@media(max-width:640px){
+  html body .advertise-profile ul.prime.prime-extra li.cls-dark > :is(span,strong){transform:translateY(-2.5px)}
+}
+/* Keep text-link underlines continuous across spaces and letter descenders. */
+html body .about-contact .about-call,
+html body .edition-profile .edition-actions .edition-call,
+html body .advertise-profile .prod-row .prod-go,
+html body .contact-profile .contact-entry:hover strong{
+  text-decoration-skip-ink:none!important;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+/* Carry the same four colors through public page controls and content panels. */
+html body .site-head .nav a:not([aria-current="page"]):not(:hover) .en{color:#dff1fd!important}
+html body .hero .btns .btn-main:not(:hover){background:#fff!important}
+html body .pub-card .pub-btn:not(:hover){background:#fff!important}
+html body.nf .nf-main{background:linear-gradient(180deg,#fff 0%,#dff1fd 100%)}
+html body.nf{background:#fff}
+html body .about-reach small,
+html body .about-profile .about-copy p,
+html body .contact-profile .contact-label,
+html body .contact-profile .contact-service-area,
+html body .contact-profile .contact-subscribe > span:first-child,
+html body .edition-profile .edition-copy p,
+html body .edition-profile .edition-deadline span,
+html body .advertise-profile .rates-h small,
+html body .advertise-profile .feature-callout,
+html body .advertise-profile .prod-row .prod-tag,
+html body .advertise-profile .prod-row .prod-go{color:#021f42!important}
+html body .advertise-profile .table-wrap tbody tr{background:#fff!important}
+html body .advertise-profile .sizes2 .pg-center{
+  background:linear-gradient(90deg,#fff 49.6%,#8cbdde 49.6% 50.4%,#fff 50.4%)!important;
+}
+html body .advertise-profile .tl-step :is(.tl-lab,.tl-txt small){color:#021f42!important}
+html body .advertise-profile .tl-step:first-child .tl-lab{color:#dff1fd!important}
+html body .advertise-profile .tl-step.tl-late .tl-txt small{color:#a52830!important}
+/* Keep the Shul Editions layout; map its existing buttons to the Bletel palette. */
+html body .pubs .pub-card .pub-btn{
+  background:#dff1fd!important;
+  color:#021f42!important;
+}
+html body .pubs .pub-card:hover .pub-btn,
+html body .pubs .pub-card:focus-visible .pub-btn{
+  background:#8cbdde!important;
+  color:#021f42!important;
+}
+/* Distribution strip: flat pale blue with a same-color edge fade. */
+html body .stats .ticker{
+  position:relative;
+  background:#dff1fd!important;
+  color:#021f42;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+html body .stats .ticker .ticker-set span{color:#021f42}
+html body .stats .ticker i.tleaf{color:#8cbdde!important}
+html body .stats .ticker::before,
+html body .stats .ticker::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:clamp(12px,3vw,48px);
+  z-index:1;
+  pointer-events:none;
+}
+html body .stats .ticker::before{left:0;background:linear-gradient(90deg,#dff1fd,rgba(223,241,253,0))}
+html body .stats .ticker::after{right:0;background:linear-gradient(270deg,#dff1fd,rgba(223,241,253,0))}
+/* Preserve the ticker separator's existing width, but render a plain circle. */
+html body .stats .ticker i.tleaf{
+  position:relative;
+  animation:none!important;
+}
+html body .stats .ticker i.tleaf svg{visibility:hidden}
+html body .stats .ticker i.tleaf::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:7px;
+  height:7px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:#8cbdde;
+}
