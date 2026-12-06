@@ -136,6 +136,12 @@ else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_url:h});});</scri
 /* Homepage hero gradient only. No texture. */
 html body main > .hero,html body > #blload{background:radial-gradient(ellipse 65% 88% at 76% 41%,rgba(64,160,234,.94) 0%,rgba(51,137,224,.70) 22%,rgba(51,137,224,.31) 49%,rgba(51,137,224,0) 86%),linear-gradient(110deg,#021f42 11%,#021a3a 95%)!important} @media(max-width:640px){html body main > .hero,html body > #blload{background:radial-gradient(ellipse 106% 54% at 59% 75%,rgba(64,160,234,.91) 0%,rgba(51,137,224,.69) 28%,rgba(51,137,224,.28) 55%,rgba(51,137,224,0) 90%),#021f42!important}}
 @media(min-width:901px){html body > #blload{background:linear-gradient(102deg,#021f42 0%,#082b51 34%,#133d67 64%,#215987 100%)!important;}}
+/* On portrait tablets the composition is centered, so the blue follows it vertically. */
+@media (min-width:641px) and (max-width:1100px) and (orientation:portrait){
+  html body main > .hero{
+    background:radial-gradient(ellipse 117% 91% at 50% 72%,rgba(64,160,234,.94) 0%,rgba(51,137,224,.70) 22%,rgba(51,137,224,.31) 49%,rgba(51,137,224,0) 86%),linear-gradient(110deg,#021f42 11%,#021a3a 95%)!important;
+  }
+}
 </style>
 <meta property="og:site_name" content="Bletel"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bletel","alternateName":["Bletel | בלעטל","בלעטל"],"url":"https://www.bletel.ca/"}</script>
