@@ -73,6 +73,30 @@ html body main > .page-head h1,html body main > .page-head h1 .en{
   html body main > .page-head h1,html body main > .page-head h1 .en{font-size:clamp(26px,7.75vw,35px)!important}
 }
 </style>
+<style id="edition-profile-design">
+html body main > .page-head > .wrap,.edition-profile{max-width:1120px}
+.edition-profile{padding-top:35px;padding-bottom:55px;color:#021f42}
+.edition-profile .edition-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(32px,6vw,83px);align-items:start}
+.edition-profile .edition-copy p{font-size:16px;font-weight:400;color:#33465c;margin:0 0 16px;max-width:47ch}
+.edition-profile .edition-photo{margin:0}
+.edition-profile .edition-photo img{display:block;width:100%;height:auto;border-radius:5px}
+.edition-profile .edition-deadline{margin-top:24px;background:#f1f5fa;border-inline-start:2px solid #224e7d;padding:13px 17px}
+.edition-profile .edition-deadline span{display:block;font-family:Poppins,system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:0;color:#42556d;line-height:1.5}
+.edition-profile .edition-deadline strong{display:block;font-family:Ordinary,system-ui,sans-serif;font-weight:600;font-size:19px;line-height:1.35;letter-spacing:0;word-spacing:0}
+.edition-profile .edition-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;border-top:1px solid #e1e8f0;margin-top:27px;padding-top:20px}
+.edition-profile .edition-actions a{display:inline-flex;align-items:center;min-height:44px;color:#021f42;font-family:Ordinary,system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.56px;word-spacing:normal}
+.edition-profile .edition-actions .edition-submit{background:#021f42;color:white;padding:0 19px;border-radius:5px;text-decoration:none}
+.edition-profile .edition-actions .edition-submit:hover{background:#164372}
+.edition-profile .edition-actions .edition-call{text-decoration:underline;text-underline-offset:4px}
+.edition-profile .edition-actions a:focus-visible{outline:2px solid #245f9c;outline-offset:4px}
+@media(max-width:720px){
+ .edition-profile{padding-top:25px;padding-bottom:38px}
+ .edition-profile .edition-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+ .edition-profile .edition-photo{order:-1}
+ .edition-profile .edition-deadline{margin-top:18px}
+ .edition-profile .edition-actions{margin-top:22px;padding-top:15px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,8 +111,19 @@ html body main > .page-head h1,html body main > .page-head h1 .en{
 <section class="page-head"><div aria-hidden="true" class="hero-bg"></div><div class="wrap">
 <h1><span class="en" dir="ltr">Bletel Bulletin</span></h1>
 </div></section>
-<section class="wrap prose" dir="ltr">
-<div class="prod-feature prod-bul"><div class="prod-img"><img alt="Bletel Bulletin" src="img/bulletin-photo-v3.jpg"/></div><div class="prod-txt"><strong>Bletel Bulletin</strong><p>The place where the community shares simchas, announces events, and stays connected week after week.</p><p>A booklet distributed in all shuls across Montreal, with all eyes on it every Friday.</p><div class="dl-chip"><span class="dl-icw"><svg class="dl-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v9.5l6.5 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6h8M24 6v5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M36.5 11.5l3 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span><span class="dl-lab">Deadline</span><strong>Thursday at 3:00 PM</strong></span></div><div class="prod-ctas"><a class="btn btn-main" href="mailto:ads@bletel.ca?subject=Bletel%20Bulletin%20inquiry">SUBMIT AN AD</a><a class="btn btn-light" href="tel:+15145003091">CALL (514) 500-3091</a></div></div></div>
+<section class="wrap edition-profile" dir="ltr">
+  <div class="edition-grid">
+    <div class="edition-copy">
+      <p>The place where the community shares simchas, announces events, and stays connected week after week.</p>
+      <p>A booklet distributed in all shuls across Montreal, with all eyes on it every Friday.</p>
+      <div class="edition-deadline"><span>Deadline</span><strong>Thursday at 3:00 PM</strong></div>
+      <div class="edition-actions">
+        <a class="edition-submit" href="mailto:ads@bletel.ca?subject=Bletel%20Bulletin%20inquiry">SUBMIT AN AD</a>
+        <a class="edition-call" href="tel:+15145003091">CALL (514) 500-3091</a>
+      </div>
+    </div>
+    <figure class="edition-photo"><img alt="Bletel Bulletin" src="img/bulletin-photo-v3.jpg"/></figure>
+  </div>
 </section>
 </main>
 <footer class="site-foot">

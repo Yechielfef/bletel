@@ -73,6 +73,31 @@ html body main > .page-head h1,html body main > .page-head h1 .en{
   html body main > .page-head h1,html body main > .page-head h1 .en{font-size:clamp(26px,7.75vw,35px)!important}
 }
 </style>
+<style id="about-profile-design">
+html body main > .page-head > .wrap,.about-profile{max-width:1120px}
+.about-profile{color:#021f42;letter-spacing:normal;word-spacing:normal;padding-top:44px;padding-bottom:60px}
+.about-profile .about-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:clamp(30px,5vw,74px);align-items:start}
+.about-copy p{font-size:16px;font-weight:400;color:#33465c;margin:0 0 13px;max-width:56ch}
+.about-copy p:last-child{margin-bottom:0}
+.about-reach{background:#f1f5fa;border-top:2px solid #224e7d;padding:29px 30px 27px}
+.about-reach strong{font-family:Ordinary,system-ui,sans-serif;font-weight:500;letter-spacing:-.018em;display:block;font-size:clamp(48px,5vw,72px);line-height:1;font-variant-numeric:lining-nums}
+.about-reach p{font-weight:500;font-size:16px;margin:12px 0 15px}
+.about-reach small{font-weight:500;display:block;color:#42556d;font-size:15.2px}
+.about-contact{display:flex;align-items:center;justify-content:flex-start;gap:16px 24px;flex-wrap:wrap;border-top:1px solid #e1e8f0;margin-top:38px;padding-top:26px}
+.about-contact > div{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+.about-contact a{display:inline-flex;min-height:44px;align-items:center;font-family:Ordinary,system-ui,sans-serif;font-weight:600;font-size:15px;letter-spacing:.56px;word-spacing:1.92px}
+.about-contact .about-submit{background:#021f42;color:white;border-radius:5px;padding:0 19px;text-decoration:none}
+.about-contact .about-submit:hover{background:#164372}
+.about-contact .about-call{color:#021f42;text-decoration:underline;text-underline-offset:4px}
+.about-contact a:focus-visible{outline:2px solid #245f9c;outline-offset:4px}
+@media(max-width:720px){
+ .about-profile{padding-top:27px;padding-bottom:39px}
+ .about-profile .about-overview{grid-template-columns:minmax(0,1fr);gap:24px}
+ .about-reach{padding:21px 22px 19px}
+ .about-reach p{font-size:15px;margin:9px 0 10px}
+ .about-contact{margin-top:25px;padding-top:20px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,18 +112,22 @@ html body main > .page-head h1,html body main > .page-head h1 .en{
 <section class="page-head"><div aria-hidden="true" class="hero-bg"></div><div class="wrap">
 <h1><span class="en" dir="ltr">About the Bletel</span></h1>
 </div></section>
-<section class="wrap prose" dir="ltr">
-<div class="two about-two">
-<div>
-<p>The Bletel is the only free Yiddish and English-language, magazine-style publication dedicated to the heimishe Jewish community, delivered weekly to thousands of homes across Montreal and Tosh and available at local newsstands. Featuring local news, community updates and engaging content, it has become a staple in readers’ homes and a powerful advertising platform where businesses connect with their audience, build trust and see real results.</p>
-<p>More than a publication, the Bletel is a trusted space where readers help one another, share simchos and stay connected, like a community chat in print. For many, Shabbos simply doesn’t start without it.</p>
-</div>
-<div class="callout">
-<span class="reach-line"><strong class="reach-num">3,000+</strong> WEEKLY HOME DELIVERIES ACROSS MONTREAL AND TOSH</span>
-<small>+ newsstands, and thousands more reached through email and digital platforms</small>
-<div class="adv-ctas"><a class="btn btn-main btn-adv" href="mailto:ads@bletel.ca?subject=Ad%20inquiry">SUBMIT AN AD</a>
-<a class="btn btn-light btn-adv-call" href="tel:+15145003091">CALL (514) 500-3091</a></div>
-</div>
+<section class="wrap about-profile" dir="ltr" aria-label="About Bletel">
+  <div class="about-overview">
+    <div class="about-copy">
+      <p>The Bletel is the only free Yiddish and English-language, magazine-style publication dedicated to the heimishe Jewish community, delivered weekly to thousands of homes across Montreal and Tosh and available at local newsstands. Featuring local news, community updates and engaging content, it has become a staple in readers’ homes and a powerful advertising platform where businesses connect with their audience, build trust and see real results.</p>
+      <p>More than a publication, the Bletel is a trusted space where readers help one another, share simchos and stay connected, like a community chat in print. For many, Shabbos simply doesn’t start without it.</p>
+    </div>
+    <aside class="about-reach" aria-label="Weekly distribution">
+      <strong>3,000+</strong>
+      <p>WEEKLY HOME DELIVERIES ACROSS MONTREAL AND TOSH</p>
+      <small>+ newsstands, and thousands more reached through email and digital platforms</small>
+    </aside>
+  </div>
+  <div class="about-contact">
+    <div><a class="about-submit" href="mailto:ads@bletel.ca?subject=Ad%20inquiry">SUBMIT AN AD</a>
+    <a class="about-call" href="tel:+15145003091">CALL (514) 500-3091</a></div>
+  </div>
 </section>
 </main>
 <footer class="site-foot">

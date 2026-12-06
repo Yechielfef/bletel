@@ -73,6 +73,38 @@ html body main > .page-head h1,html body main > .page-head h1 .en{
   html body main > .page-head h1,html body main > .page-head h1 .en{font-size:clamp(26px,7.75vw,35px)!important}
 }
 </style>
+<style id="contact-profile-design">
+html body main > .page-head > .wrap,.contact-profile{max-width:1120px}
+.contact-profile{padding-top:39px;padding-bottom:56px;color:#021f42}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:clamp(34px,6vw,84px)}
+.contact-profile .contact-direct{border-top:1px solid #e1e8f0;min-width:0}
+.contact-profile .contact-entry{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;border-bottom:1px solid #e1e8f0;padding:17px 0;color:#021f42;text-decoration:none}
+.contact-profile .contact-label{display:block}
+.contact-profile .contact-label,.contact-profile .contact-subscribe > span:first-child{font-family:Poppins,system-ui,sans-serif;color:#41566f;font-size:13px;font-weight:500;letter-spacing:normal;word-spacing:normal;line-height:1.5}
+.contact-profile strong{display:block;font-family:Ordinary,system-ui,sans-serif;font-weight:500;font-size:clamp(21px,2.2vw,31px);letter-spacing:-.012em;word-spacing:normal;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.contact-profile .contact-entry:hover strong{text-decoration:underline;text-underline-offset:4px}
+.contact-profile .contact-subscribe{display:block;background:#f1f5fa;border-top:2px solid #224e7d;color:#021f42;text-decoration:none;padding:22px 25px}
+.contact-profile .contact-subscribe:hover{background:#e8f0f8}
+.contact-profile .contact-subscribe > span:first-child{font-size:14px}
+.contact-profile .contact-subscribe strong{margin:7px 0 15px}
+.contact-profile .contact-sub-action{display:inline-grid;place-items:center;background:#021f42;color:white;padding:0 15px;border-radius:5px;min-height:44px;font-family:Ordinary,system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.01em;word-spacing:normal}
+.contact-profile a:focus-visible{outline:2px solid #245f9c;outline-offset:4px}
+.contact-profile .contact-service-area{margin:21px 0 0;color:#41566f;font-size:14px;font-weight:400}
+@media(max-width:720px){
+ .contact-profile{padding-top:17px;padding-bottom:33px}
+ .contact-layout{grid-template-columns:minmax(0,1fr);gap:17px}
+ .contact-profile .contact-entry{padding:9px 0;line-height:1.25}
+ .contact-profile .contact-label{line-height:1.25}
+ .contact-profile strong{margin-top:2px;line-height:1.2}
+ .contact-profile .contact-subscribe{padding:13px 17px 15px}
+ .contact-profile .contact-subscribe > span:first-child{display:block;line-height:1.35}
+ .contact-profile .contact-subscribe strong{margin:3px 0 9px}
+ .contact-profile .contact-service-area{margin-top:13px}
+}
+</style>
+<style id="contact-optical-button-alignment">
+.contact-profile .contact-sub-action > span{transform:translateY(-1px)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,12 +119,16 @@ html body main > .page-head h1,html body main > .page-head h1 .en{
 <section class="page-head"><div aria-hidden="true" class="hero-bg"></div><div class="wrap">
 <h1><span class="en" dir="ltr">Contact us</span></h1>
 </div></section>
-<section class="wrap contact-grid" dir="ltr">
-<a class="c-card" href="tel:+15145003091"><span class="c-label">Phone</span><strong>(514) 500-3091</strong><span class="c-act">Tap to call</span></a>
-<a class="c-card" href="mailto:ads@bletel.ca"><span class="c-label">Email</span><strong>ads@bletel.ca</strong><span class="c-act">Tap to email</span></a>
-<a class="c-card c-dark" href="mailto:info@bletel.ca?subject=Subscribe%20to%20the%20Bletel"><span class="c-label">Subscribe to get the Bletel weekly by email.</span><strong>info@bletel.ca</strong><span class="sub-badge"><span class="sub-dot"></span>Subscribe<svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<section class="wrap contact-profile" dir="ltr" aria-label="Contact options">
+  <div class="contact-layout">
+    <div class="contact-direct">
+      <a class="contact-entry" href="tel:+15145003091"><span><span class="contact-label">Phone</span><strong>(514) 500-3091</strong></span></a>
+      <a class="contact-entry" href="mailto:ads@bletel.ca"><span><span class="contact-label">Email</span><strong>ads@bletel.ca</strong></span></a>
+    </div>
+    <a class="contact-subscribe" href="mailto:info@bletel.ca?subject=Subscribe%20to%20the%20Bletel"><span>Subscribe to get the Bletel weekly by email.</span><strong>info@bletel.ca</strong><span class="contact-sub-action"><span>Subscribe</span></span></a>
+  </div>
+  <p class="contact-service-area">Serving Montreal &amp; Tosh, Quebec.</p>
 </section>
-<section class="wrap prose center" dir="ltr"><p>Serving Montreal &amp; Tosh, Quebec.</p></section>
 </main>
 <footer class="site-foot">
 <div class="wrap foot-row">

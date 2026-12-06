@@ -1115,3 +1115,54 @@ html body .hero .bet3d.b5{left:48%!important;right:auto!important;top:2%!importa
 .pub-btn{padding:10px 18px;font-size:15px;min-width:0;height:auto;flex:0 0 auto}
 @media (min-width:861px){.pubs{padding:72px 0}}
 @media (max-width:640px){.pubs-grid{grid-template-columns:1fr;gap:16px}.pub-name{font-size:17px}}
+
+/* Bletel desktop menu: keep the bar, logo, links and phone menu intact. */
+@media(min-width:861px){
+  html body .site-head .nav{gap:clamp(9px,1vw,18px)!important}
+  html body .site-head .nav a{
+    position:relative;justify-content:center;min-height:42px;
+    padding:8px 5px 10px!important;border-radius:3px;
+    background:transparent!important;box-shadow:none!important;
+  }
+  html body .site-head .nav a .en{
+    font-family:Ordinary,system-ui,sans-serif!important;font-size:clamp(12px,1vw,14px)!important;font-weight:500!important;
+    letter-spacing:.006em!important;text-transform:none!important;white-space:nowrap;
+    opacity:1!important;color:#e2ecf8!important;transition:color .16s ease;
+  }
+  html body .site-head .nav a[aria-current="page"] .en,html body .site-head .nav a:hover .en{color:#fff!important}
+  html body .site-head .nav a::after{
+    content:"";position:absolute;bottom:5px;left:5px;right:5px;height:1px;background:#9ec9e9;
+    opacity:0;transition:opacity .16s ease;
+  }
+  html body .site-head .nav a[aria-current="page"]::after{opacity:1}
+  html body .site-head .nav a:not([aria-current="page"]):hover::after{opacity:.48}
+  html body .site-head .nav a:focus-visible{outline:2px solid #b8dcf6;outline-offset:2px}
+}
+@media(min-width:861px) and (prefers-reduced-motion:reduce){
+  html body .site-head .nav a .en,html body .site-head .nav a::after{transition:none}
+}
+
+/* Bletel phone menu: mirror the desktop labels and underline in the open panel. */
+@media (max-width:860px){
+  html body .site-head .nav a{
+    min-height:44px;
+    justify-content:center;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html body .site-head .nav a .en{
+    position:relative;
+    font-family:Ordinary,system-ui,sans-serif!important;
+    font-size:15px!important;font-weight:500!important;
+    letter-spacing:.006em!important;text-transform:none!important;
+    opacity:1!important;color:#e2ecf8!important;
+  }
+  html body .site-head .nav a[aria-current="page"] .en,
+  html body .site-head .nav a:hover .en{color:#fff!important}
+  html body .site-head .nav a .en::after{
+    content:"";position:absolute;left:0;right:0;bottom:-5px;
+    height:1px;background:#9ec9e9;opacity:0;
+  }
+  html body .site-head .nav a[aria-current="page"] .en::after{opacity:1}
+  html body .site-head .nav a:focus-visible{outline:2px solid #b8dcf6;outline-offset:-2px}
+}
