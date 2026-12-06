@@ -59,16 +59,13 @@ html body main > .hero{background:radial-gradient(ellipse 65% 88% at 76% 41%,rgb
 @media(max-width:640px){.book.mock.book-fan .mock-lift{scale:1.05;transform-origin:55% 98%}}
 @media(min-width:1024px) and (max-width:1180px) and (orientation:landscape){.book.mock.book-fan .mock-lift{scale:1.14}}
 @media(min-width:641px) and (max-width:1100px) and (orientation:portrait){.book.mock.book-fan .mock-lift{scale:1.12;transform-origin:55% 98%}}
-/* Preserve the floor shadow and hover lift; remove only the group bob. */
+/* Keep independent booklet motion and the existing floor shadow. */
 .book.mock.book-fan>.mock-float{animation:none}
-/* The hovered cover reacts individually; do not lift the pack as one image. */
+/* Keep the fan geometry unchanged on hover. */
 .hero .book.mock.book-fan:hover .mock-lift{transform:none}
 .hero .book.mock.book-fan>.mock-shadow,.hero .book.mock.book-fan>.mock-contact{
  animation:none;transform:translateX(var(--floor-shift,0%)) scaleX(var(--floor-span,1));
  opacity:var(--floor-strength,1);transition:opacity .25s ease
-}
-.hero .book.mock.book-fan:hover>.mock-shadow,.hero .book.mock.book-fan:hover>.mock-contact{
- opacity:calc(var(--floor-strength,1) * .75)
 }
 @media(prefers-reduced-motion:reduce){
  .hero .book.mock.book-fan>.mock-shadow,.hero .book.mock.book-fan>.mock-contact{transition:none}
@@ -80,6 +77,11 @@ html body main > .hero{background:radial-gradient(ellipse 65% 88% at 76% 41%,rgb
 .book.mock .fan-contact-shadow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .book.mock .fan-link{position:absolute;inset:0;clip-path:polygon(41% 3%,96% 20%,59.5% 97%,4.4% 77.8%);pointer-events:auto;cursor:pointer}
 .book.mock .fan-link:focus-visible{background:rgba(255,255,255,.23)}
+/* Match the quick Shul Editions hover lift, with a small cover-only zoom. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .book.mock .fan-panel .live-booklet{transition:transform .2s ease}
+ .book.mock .fan-panel:has(.fan-link:hover) .live-booklet{transform:translateY(-3px) scale(1.02)}
+}
 .book.mock .live-booklet{display:block;height:min(clamp(312px,36.5vw,710px),60.5vh);width:auto;max-width:none;overflow:visible}
 @media(max-width:860px){.book.mock .live-booklet{height:min(420px,52vw)}}
 @media(max-width:640px){.book.mock .live-booklet{height:min(400px,98vw)}}
@@ -390,29 +392,15 @@ function arrangeFan(){
     setFloor(contact,100*(midpoint-.57)/.26,.94+.17*(width-1),.62+.31*lift);
   }
   const pivot=fanPlacements.map(([a,b,c,d,x,y])=>[a*u+c*v+x,b*u+d*v+y]);
-  const desktopPointer=matchMedia('(any-hover:hover) and (any-pointer:fine)');
-  let targetX=0,targetY=0,followX=0,followY=0,hoverCover=-1;
-  holder.addEventListener('pointermove',event=>{
-    if(!desktopPointer.matches||(event.pointerType!=='mouse'&&event.pointerType!=='pen'))return;
-    const hit=event.target.closest('.fan-link');
-    if(!hit)return;
-    hoverCover=[...panels].indexOf(hit.closest('.fan-panel'));
-    const box=holder.getBoundingClientRect();
-    targetX=clamp((event.clientX-box.left)/box.width*2-1,-1,1);
-    targetY=clamp((event.clientY-box.top)/box.height*2-1,-1,1);
-  },{passive:true});
-  holder.addEventListener('pointerleave',()=>{targetX=targetY=0;hoverCover=-1;},{passive:true});
   function applyMotion(seconds, ramp=1){
     const wave=seconds*2*Math.PI/5.8;
     let lowest=[0,-Infinity],left=Infinity,right=-Infinity;
     fanPlacements.forEach(([a,b,c,d,x,y],i)=>{
       const [px,py]=pivot[i], phase=wave+[.25,1.1,1.85][i];
-      const gain=i===0?1:(i===hoverCover ? .78 : .26);
-      const radians=(([1.55,2.16,2.75][i]*Math.sin(phase)+[0,-.7,-2.35][i])*ramp
-          +followX*gain*1.6)*Math.PI/180;
+      const radians=([1.55,2.16,2.75][i]*Math.sin(phase)+[0,-.7,-2.35][i])*ramp*Math.PI/180;
       const co=Math.cos(radians),si=Math.sin(radians);
-      const dx=px-co*px+si*py+followX*gain*15;
-      const dy=py-si*px-co*py+Math.sin(phase-.42)*[13,7,8][i]*ramp+followY*gain*12;
+      const dx=px-co*px+si*py;
+      const dy=py-si*px-co*py+Math.sin(phase-.42)*[13,7,8][i]*ramp;
       const startX=co*x-si*y+dx,startY=si*x+co*y+dy;
       panels[i].style.setProperty('--fan-placement',`translate(${startX/1282*100}%,${startY/1400*100}%) matrix(${co*a-si*b},${si*a+co*b},${co*c-si*d},${si*c+co*d},0,0)`);
       for(const shape of silhouettes[i])shape.setAttribute('transform',`matrix(${co} ${si} ${-si} ${co} ${dx} ${dy})`);
@@ -434,8 +422,6 @@ function arrangeFan(){
     if(!last||now-last>=29){
       elapsed+=last?Math.min(75,now-last):0;
       last=now;
-      followX+=(targetX-followX)*.18;
-      followY+=(targetY-followY)*.18;
       applyMotion(elapsed/1000,Math.min(1,elapsed/650));
     }
     frame=requestAnimationFrame(tick);
@@ -445,7 +431,7 @@ function arrangeFan(){
       cancelAnimationFrame(frame);
       frame=0;
       last=0;
-      if(reduced.matches){elapsed=0;targetX=targetY=followX=followY=0;hoverCover=-1;applyMotion(0,0);}
+      if(reduced.matches){elapsed=0;applyMotion(0,0);}
     }else if(!frame)frame=requestAnimationFrame(tick);
   }
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(stage);
