@@ -82,6 +82,10 @@ else if(h.indexOf('tel:')===0)gtag('event','phone_click',{link_url:h});});</scri
 
 <link as="font" crossorigin="" href="/fonts/Ordinary-Bold.woff2" rel="preload" type="font/woff2"/>
 <link href="styles.css?v=208" rel="stylesheet"/>
+<style>
+/* Homepage hero gradient only. No texture. */
+html body main > .hero{background:radial-gradient(ellipse 65% 88% at 76% 41%,rgba(64,160,234,.94) 0%,rgba(51,137,224,.70) 22%,rgba(51,137,224,.31) 49%,rgba(51,137,224,0) 86%),linear-gradient(110deg,#021f42 11%,#021a3a 95%)!important} @media(max-width:640px){html body main > .hero{background:radial-gradient(ellipse 106% 54% at 59% 75%,rgba(64,160,234,.91) 0%,rgba(51,137,224,.69) 28%,rgba(51,137,224,.28) 55%,rgba(51,137,224,0) 90%),#021f42!important}}
+</style>
 <meta property="og:site_name" content="Bletel"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bletel","alternateName":["Bletel | בלעטל","בלעטל"],"url":"https://www.bletel.ca/"}</script>
 <link rel="apple-touch-icon" href="/img/apple-touch-icon-3.png?v=9">
@@ -357,6 +361,8 @@ function arrangeFan(){
     return node;
   };
   const polygon=(points)=>points.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ');
+  // Translucent black dims the underlying artwork without tinting any cover color.
+  const castShade='#000';
   // The receiver clip is applied after the blur, so no shadow can reach the blue background.
   for(const [receiver,casters,z] of [[2,[0,1],2],[1,[0],4]]){
     const plane=svg('svg',{class:'fan-contact-shadow',viewBox:'0 0 1282 1400',preserveAspectRatio:'none','aria-hidden':'true'});
@@ -368,17 +374,17 @@ function arrangeFan(){
     clip.append(receiverShape);
     silhouettes[receiver].push(receiverShape);
     const filter=svg('filter',{id:filterId,filterUnits:'userSpaceOnUse',x:0,y:0,width:1282,height:1400});
-    filter.append(svg('feGaussianBlur',{stdDeviation:4.5}));
+    filter.append(svg('feGaussianBlur',{stdDeviation:9.5}));
     const soft=svg('filter',{id:softId,filterUnits:'userSpaceOnUse',x:0,y:0,width:1282,height:1400});
-    soft.append(svg('feGaussianBlur',{stdDeviation:19}));
+    soft.append(svg('feGaussianBlur',{stdDeviation:27}));
     defs.append(clip,filter,soft);
     const clipped=svg('g',{'clip-path':`url(#${clipId})`});
     for(const caster of casters){
       const points=polygon(outlines[caster]);
       const cast=svg('g');
       cast.append(
-        svg('polygon',{points,transform:'translate(25 12)',fill:'#020b16','fill-opacity':caster===0?.31:.27,filter:`url(#${softId})`}),
-        svg('polygon',{points,transform:'translate(8 5)',fill:'#020b16','fill-opacity':caster===0?.32:.27,filter:`url(#${filterId})`})
+        svg('polygon',{points,transform:'translate(53 24)',fill:castShade,'fill-opacity':caster===0?.34:.28,filter:`url(#${softId})`}),
+        svg('polygon',{points,transform:'translate(13 8)',fill:castShade,'fill-opacity':caster===0?.115:.09,filter:`url(#${filterId})`})
       );
       silhouettes[caster].push(cast);
       clipped.append(cast);
