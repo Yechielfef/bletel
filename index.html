@@ -36,19 +36,22 @@
       setTimeout(()=>screen.remove(),650);
     }
     skip.addEventListener('click',reveal,{once:true});
-    const load=document.readyState==='complete'?Promise.resolve():
-      new Promise(done=>window.addEventListener('load',done,{once:true}));
-    // Start the homepage's editorial images even when they sit below the fold.
-    const images=[...document.querySelectorAll('header img, main img, footer img')];
-    const pictures=Promise.allSettled(images.map(img=>{
-      if(img.loading==='lazy')img.loading='eager';
-      if(img.decode)return img.decode();
-      if(img.complete)return;
-      return new Promise(done=>{
-        img.addEventListener('load',done,{once:true});
-        img.addEventListener('error',done,{once:true});
+    // Keep this gate limited to content that readers see on arrival.
+    const logo=document.querySelector('.site-head .brand img');
+    const brand=logo?.decode?logo.decode():logo?.complete||!logo?Promise.resolve():
+      new Promise(done=>{
+        logo.addEventListener('load',done,{once:true});
+        logo.addEventListener('error',done,{once:true});
       });
-    }));
+    const screenFonts=new Map();
+    if(document.fonts){
+      for(const el of document.querySelectorAll('.hero-copy h1,.hero-copy .lede,.hero-copy .btn')){
+        const style=getComputedStyle(el);
+        const spec=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+        screenFonts.set(spec,(screenFonts.get(spec)||'')+el.textContent);
+      }
+    }
+    const fonts=Promise.allSettled([...screenFonts].map(([font,text])=>document.fonts.load(font,text)));
     const covers=new Promise(done=>{
       const links=[...document.querySelectorAll('.book-fan .fan-link')];
       const check=()=>{
@@ -61,8 +64,7 @@
       links.forEach(el=>coverObserver.observe(el,{attributes:true,attributeFilter:['data-ready','data-cover-error']}));
       check();
     });
-    const fonts=load.then(()=>document.fonts?.ready);
-    Promise.allSettled([load,pictures,fonts,covers]).then(()=>{
+    Promise.allSettled([brand,fonts,covers]).then(()=>{
       requestAnimationFrame(()=>requestAnimationFrame(reveal));
     });
   }
