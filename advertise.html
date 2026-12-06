@@ -289,6 +289,22 @@ html body .advertise-profile .tl-wrap .tl-step .tl-txt :is(strong,small){
 html body .advertise-profile .tl-wrap .tl-step.tl-late .tl-txt small{color:#a52830!important;}
 html body .advertise-profile .tl-wrap .tl-step .tl-lab{color:#8cbdde!important;}
 </style>
+<style id="ad-download-right">
+html body .advertise-profile h2.rates-h{
+  display:grid!important;
+  width:100%;
+  grid-template-columns:max-content minmax(0,1fr) max-content;
+  align-items:center!important;
+}
+html body .advertise-profile h2.rates-h .dl-pdf{justify-self:end;order:0}
+html body .advertise-profile h2.rates-h small{align-self:center!important}
+@media(min-width:381px){html body .advertise-profile h2.rates-h small{translate:0 3px}}
+@media(max-width:380px){
+  html body .advertise-profile h2.rates-h{grid-template-columns:minmax(0,1fr) max-content;row-gap:2px!important}
+  html body .advertise-profile h2.rates-h small{grid-area:2/1}
+  html body .advertise-profile h2.rates-h .dl-pdf{grid-area:1/2/3/3}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -306,7 +322,7 @@ html body .advertise-profile .tl-wrap .tl-step .tl-lab{color:#8cbdde!important;}
 <section class="wrap prose advertise-profile" dir="ltr">
 <div class="ad-rates-layout">
 <div class="ad-rate-column">
-<h2 id="rates" class="rates-h">Ad rates <small>Effective May 2026</small><a class="dl-pdf" href="Bletel_Rate_Card.pdf?v=13" download="Bletel_Rate_Card.pdf" aria-label="Download rate card PDF"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg><span>Download</span></a></h2>
+<h2 id="rates" class="rates-h">Ad rates <small>Effective May 2026</small><a class="dl-pdf" href="Bletel_Rate_Card.pdf?v=14" download="Bletel_Rate_Card.pdf" aria-label="Download rate card PDF"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg><span>Download</span></a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Ad size</th><th scope="col">1 wk</th><th scope="col">4 wk</th><th scope="col">25 wk</th><th scope="col">50 wk</th></tr></thead>
 <tbody><tr><th scope="row">Full page</th><td>$225</td><td>$220</td><td>$210</td><td>$200</td></tr><tr><th scope="row">1/2 page</th><td>$150</td><td>$140</td><td>$130</td><td>$130</td></tr><tr><th scope="row">1/4 page</th><td>$110</td><td>$105</td><td>$100</td><td>$95</td></tr><tr><th scope="row">Strip+</th><td>$65</td><td>–</td><td>–</td><td>$60</td></tr><tr><th scope="row">Strip</th><td>$55</td><td>–</td><td>–</td><td>–</td></tr></tbody>
