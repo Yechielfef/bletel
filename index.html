@@ -48,6 +48,13 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #blload.out{opacity:0;pointer-events:none}
 #blload.out .bl-logo{transform:scale(1.12);opacity:0;transition:transform .8s cubic-bezier(.45,0,.2,1),opacity .6s ease}
 @media(prefers-reduced-motion:reduce){#blload .bl-l{animation:none}}
+/* loader matches the homepage hero navy (deep brand navy, no light radial, no grain) */
+html.bll,html.bll body{background:#021a3a!important}
+#blload{background:linear-gradient(165deg,#032248 0%,#021a3a 55%,#011430 100%)!important}
+#blload .hero{display:none!important}
+#blload .bl-shade{display:none}
+#blload::after{display:none}
+#blload .bl-strip{background:#021f42}
 </style>
 <link rel="canonical" href="https://www.bletel.ca/">
 <link rel="preload" href="/fonts/Ordinary-Md.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/mincha/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -98,14 +105,14 @@ html body .hero .bet-field .bet3d.b1{margin-left:clamp(12px,1.6vw,24px);margin-r
 .hero{background:linear-gradient(165deg,#03234a 0%,#010e1f 100%)}
 .cover-wall{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;justify-content:space-evenly;gap:var(--cwgap,10px);padding:0}
 .cw-row{display:flex;overflow:visible}
-.cw-track{display:flex;flex:none;animation:cwMove var(--dur,100s) linear infinite;will-change:transform}
+.cw-track{display:flex;flex:none;animation:cwMove var(--dur,100s) linear infinite;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cw-row.rev .cw-track{animation-direction:reverse}
 .cw-set{display:flex;gap:var(--cwgap,10px);padding-right:var(--cwgap,10px);flex:none}
-.cw-set img{height:clamp(140px,15vw,200px);width:auto;border-radius:0;flex:none;filter:brightness(.9) saturate(.9)}
-@keyframes cwMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.cw-set img{height:clamp(140px,15vw,200px);width:auto;border-radius:0;flex:none;display:block}
+@keyframes cwMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .cover-wall::after{content:"";position:absolute;inset:0;pointer-events:none;
-background:linear-gradient(180deg,rgba(2,34,80,.56) 0%,rgba(2,34,80,.48) 45%,rgba(2,34,80,.68) 100%),
-linear-gradient(100deg,rgba(2,32,76,.92) 0%,rgba(2,35,82,.79) 38%,rgba(4,40,88,.57) 72%,rgba(4,40,88,.52) 100%)}
+background:linear-gradient(180deg,rgba(1,16,40,.40) 0%,rgba(1,16,40,.32) 45%,rgba(1,16,40,.52) 100%),
+linear-gradient(100deg,rgba(1,18,44,.88) 0%,rgba(1,20,48,.70) 38%,rgba(1,22,52,.38) 72%,rgba(1,22,52,.30) 100%)}
 .hero .wrap.hero-grid{position:relative;z-index:2}
 .hero .book.mock .mock-lift{filter:drop-shadow(0 18px 34px rgba(0,0,0,.5))}
 /* stacked layouts (phone, tablet portrait): wall fills the hero edge to edge, text and booklet over it */
@@ -113,8 +120,8 @@ linear-gradient(100deg,rgba(2,32,76,.92) 0%,rgba(2,35,82,.79) 38%,rgba(4,40,88,.
 .cover-wall{--cwgap:9px}
 .cw-set img{height:clamp(170px,26vw,250px);border-radius:0}
 .cover-wall::after{background:
-radial-gradient(130% 55% at 50% 30%,rgba(2,32,76,.65) 0%,rgba(2,32,76,.44) 45%,rgba(2,32,76,.25) 72%,rgba(2,32,76,.17) 100%),
-linear-gradient(180deg,rgba(2,34,80,.71) 0%,rgba(2,34,80,.65) 50%,rgba(2,34,80,.77) 100%)}
+radial-gradient(130% 55% at 50% 30%,rgba(1,18,44,.62) 0%,rgba(1,18,44,.42) 45%,rgba(1,18,44,.24) 72%,rgba(1,18,44,.16) 100%),
+linear-gradient(180deg,rgba(1,16,40,.64) 0%,rgba(1,16,40,.56) 50%,rgba(1,16,40,.70) 100%)}
 }
 @media(max-width:640px){
 .cover-wall{--cwgap:8px}
@@ -123,6 +130,8 @@ linear-gradient(180deg,rgba(2,34,80,.71) 0%,rgba(2,34,80,.65) 50%,rgba(2,34,80,.
 .hero .book.mock .live-booklet{height:min(300px,72vw)!important}
 }
 @media (prefers-reduced-motion:reduce){.cw-track{animation:none}}
+/* Shul Editions: white background (Previous Issues section removed from the homepage) */
+.pubs{background:#fff!important}
 </style>
 
 </head>
@@ -157,24 +166,6 @@ linear-gradient(180deg,rgba(2,34,80,.71) 0%,rgba(2,34,80,.65) 50%,rgba(2,34,80,.
 </section>
 <section class="stats">
 <div class="ticker" aria-label="DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH"><div class="ticker-track"><div class="ticker-set"><span>DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH</span><i aria-hidden="true" class="tleaf"><svg viewBox="2707 498 286 262" aria-hidden="true"><path fill="currentColor" d="M2795.213,536.285l15.744,6.326c4.289,1.723,13.59,1.628,16.188-2.921l22.546-39.479,22.307,38.874c2.445,4.261,11.928,6.026,16.114,3.891l16.691-8.515-20.43,86.338,41.932-45.693c2.705,7.372,5.398,19.557,13.501,18.478l37.702-5.019-12.426,32.563c-3.233,8.473,2.287,15.542,9.777,17.967l11.194,3.625c-31.118,14.828-60.772,31.791-88.983,52.041l12.605,22.711-45.86-10.944c3.542,23.578,8.965,43.628,17.393,65.974l187.128.072-.084-312.172-449.207.024-.03-267.852,72.71.034.118,69.333,449.283.027v510.543s81.896.037,81.896.037l.01,198.437-602.745.008-.03-198.462,235.467.026c-7.127-48.256-6.864-95.327-7.41-143.694-.008-.719-1.002-.894-1.259-.222-10.408,27.224-12.984,54.066-14.668,81.72l-42.53,7.211,12.379-22.415c-28.272-21.02-58.221-38.01-89.95-52.826,9.665-1.842,23.906-5.464,22.53-16.13-1.553-12.038-8.273-23.537-12.819-37.408l35.18,5.018c8.948,1.276,13.759-9.31,15.484-19.033l41.748,44.731-19.193-83.224Z"/></svg></i><span>DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH</span><i aria-hidden="true" class="tleaf"><svg viewBox="2707 498 286 262" aria-hidden="true"><path fill="currentColor" d="M2795.213,536.285l15.744,6.326c4.289,1.723,13.59,1.628,16.188-2.921l22.546-39.479,22.307,38.874c2.445,4.261,11.928,6.026,16.114,3.891l16.691-8.515-20.43,86.338,41.932-45.693c2.705,7.372,5.398,19.557,13.501,18.478l37.702-5.019-12.426,32.563c-3.233,8.473,2.287,15.542,9.777,17.967l11.194,3.625c-31.118,14.828-60.772,31.791-88.983,52.041l12.605,22.711-45.86-10.944c3.542,23.578,8.965,43.628,17.393,65.974l187.128.072-.084-312.172-449.207.024-.03-267.852,72.71.034.118,69.333,449.283.027v510.543s81.896.037,81.896.037l.01,198.437-602.745.008-.03-198.462,235.467.026c-7.127-48.256-6.864-95.327-7.41-143.694-.008-.719-1.002-.894-1.259-.222-10.408,27.224-12.984,54.066-14.668,81.72l-42.53,7.211,12.379-22.415c-28.272-21.02-58.221-38.01-89.95-52.826,9.665-1.842,23.906-5.464,22.53-16.13-1.553-12.038-8.273-23.537-12.819-37.408l35.18,5.018c8.948,1.276,13.759-9.31,15.484-19.033l41.748,44.731-19.193-83.224Z"/></svg></i><span>DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH</span><i aria-hidden="true" class="tleaf"><svg viewBox="2707 498 286 262" aria-hidden="true"><path fill="currentColor" d="M2795.213,536.285l15.744,6.326c4.289,1.723,13.59,1.628,16.188-2.921l22.546-39.479,22.307,38.874c2.445,4.261,11.928,6.026,16.114,3.891l16.691-8.515-20.43,86.338,41.932-45.693c2.705,7.372,5.398,19.557,13.501,18.478l37.702-5.019-12.426,32.563c-3.233,8.473,2.287,15.542,9.777,17.967l11.194,3.625c-31.118,14.828-60.772,31.791-88.983,52.041l12.605,22.711-45.86-10.944c3.542,23.578,8.965,43.628,17.393,65.974l187.128.072-.084-312.172-449.207.024-.03-267.852,72.71.034.118,69.333,449.283.027v510.543s81.896.037,81.896.037l.01,198.437-602.745.008-.03-198.462,235.467.026c-7.127-48.256-6.864-95.327-7.41-143.694-.008-.719-1.002-.894-1.259-.222-10.408,27.224-12.984,54.066-14.668,81.72l-42.53,7.211,12.379-22.415c-28.272-21.02-58.221-38.01-89.95-52.826,9.665-1.842,23.906-5.464,22.53-16.13-1.553-12.038-8.273-23.537-12.819-37.408l35.18,5.018c8.948,1.276,13.759-9.31,15.484-19.033l41.748,44.731-19.193-83.224Z"/></svg></i></div><div class="ticker-set" aria-hidden="true"><span>DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH</span><i aria-hidden="true" class="tleaf"><svg viewBox="2707 498 286 262" aria-hidden="true"><path fill="currentColor" d="M2795.213,536.285l15.744,6.326c4.289,1.723,13.59,1.628,16.188-2.921l22.546-39.479,22.307,38.874c2.445,4.261,11.928,6.026,16.114,3.891l16.691-8.515-20.43,86.338,41.932-45.693c2.705,7.372,5.398,19.557,13.501,18.478l37.702-5.019-12.426,32.563c-3.233,8.473,2.287,15.542,9.777,17.967l11.194,3.625c-31.118,14.828-60.772,31.791-88.983,52.041l12.605,22.711-45.86-10.944c3.542,23.578,8.965,43.628,17.393,65.974l187.128.072-.084-312.172-449.207.024-.03-267.852,72.71.034.118,69.333,449.283.027v510.543s81.896.037,81.896.037l.01,198.437-602.745.008-.03-198.462,235.467.026c-7.127-48.256-6.864-95.327-7.41-143.694-.008-.719-1.002-.894-1.259-.222-10.408,27.224-12.984,54.066-14.668,81.72l-42.53,7.211,12.379-22.415c-28.272-21.02-58.221-38.01-89.95-52.826,9.665-1.842,23.906-5.464,22.53-16.13-1.553-12.038-8.273-23.537-12.819-37.408l35.18,5.018c8.948,1.276,13.759-9.31,15.484-19.033l41.748,44.731-19.193-83.224Z"/></svg></i><span>DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH</span><i aria-hidden="true" class="tleaf"><svg viewBox="2707 498 286 262" aria-hidden="true"><path fill="currentColor" d="M2795.213,536.285l15.744,6.326c4.289,1.723,13.59,1.628,16.188-2.921l22.546-39.479,22.307,38.874c2.445,4.261,11.928,6.026,16.114,3.891l16.691-8.515-20.43,86.338,41.932-45.693c2.705,7.372,5.398,19.557,13.501,18.478l37.702-5.019-12.426,32.563c-3.233,8.473,2.287,15.542,9.777,17.967l11.194,3.625c-31.118,14.828-60.772,31.791-88.983,52.041l12.605,22.711-45.86-10.944c3.542,23.578,8.965,43.628,17.393,65.974l187.128.072-.084-312.172-449.207.024-.03-267.852,72.71.034.118,69.333,449.283.027v510.543s81.896.037,81.896.037l.01,198.437-602.745.008-.03-198.462,235.467.026c-7.127-48.256-6.864-95.327-7.41-143.694-.008-.719-1.002-.894-1.259-.222-10.408,27.224-12.984,54.066-14.668,81.72l-42.53,7.211,12.379-22.415c-28.272-21.02-58.221-38.01-89.95-52.826,9.665-1.842,23.906-5.464,22.53-16.13-1.553-12.038-8.273-23.537-12.819-37.408l35.18,5.018c8.948,1.276,13.759-9.31,15.484-19.033l41.748,44.731-19.193-83.224Z"/></svg></i><span>DELIVERED TO 3,000+ HOMES AND NEWSSTANDS ACROSS MONTREAL &amp; TOSH</span><i aria-hidden="true" class="tleaf"><svg viewBox="2707 498 286 262" aria-hidden="true"><path fill="currentColor" d="M2795.213,536.285l15.744,6.326c4.289,1.723,13.59,1.628,16.188-2.921l22.546-39.479,22.307,38.874c2.445,4.261,11.928,6.026,16.114,3.891l16.691-8.515-20.43,86.338,41.932-45.693c2.705,7.372,5.398,19.557,13.501,18.478l37.702-5.019-12.426,32.563c-3.233,8.473,2.287,15.542,9.777,17.967l11.194,3.625c-31.118,14.828-60.772,31.791-88.983,52.041l12.605,22.711-45.86-10.944c3.542,23.578,8.965,43.628,17.393,65.974l187.128.072-.084-312.172-449.207.024-.03-267.852,72.71.034.118,69.333,449.283.027v510.543s81.896.037,81.896.037l.01,198.437-602.745.008-.03-198.462,235.467.026c-7.127-48.256-6.864-95.327-7.41-143.694-.008-.719-1.002-.894-1.259-.222-10.408,27.224-12.984,54.066-14.668,81.72l-42.53,7.211,12.379-22.415c-28.272-21.02-58.221-38.01-89.95-52.826,9.665-1.842,23.906-5.464,22.53-16.13-1.553-12.038-8.273-23.537-12.819-37.408l35.18,5.018c8.948,1.276,13.759-9.31,15.484-19.033l41.748,44.731-19.193-83.224Z"/></svg></i></div></div></div>
-</section>
-<section class="recent">
-<div class="wrap">
-<div class="sec-head"><h2><span class="en" dir="ltr">Previous Issues</span></h2><a class="more" dir="ltr" href="archive.html">View All Issues →</a></div>
-<ul class="issues"><li><a class="issue" href="/issue/279/" rel="noopener" target="_blank">
-<img alt="Bletel #279 – Jewish Hasidic Yiddish weekly, Montreal &amp; Tosh" height="480" loading="lazy" src="img/covers/ibxd.jpg?v=2" width="311"/>
-<span class="issue-name">#279</span><span class="issue-date" dir="ltr">Dec 2, 2026</span></a></li><li><a class="issue" href="/issue/278/" rel="noopener" target="_blank">
-<img alt="Bletel #278 – Jewish Hasidic Yiddish weekly, Montreal &amp; Tosh" height="480" loading="lazy" src="img/covers/cocx.jpg?v=2" width="311"/>
-<span class="issue-name">#278</span><span class="issue-date" dir="ltr">Nov 25, 2026</span></a></li><li><a class="issue" href="/issue/277/" rel="noopener" target="_blank">
-<img alt="Bletel #277 – Jewish Hasidic Yiddish weekly, Montreal &amp; Tosh" height="480" loading="lazy" src="img/covers/wcuo.jpg?v=2" width="311"/>
-<span class="issue-name">#277</span><span class="issue-date" dir="ltr">Nov 18, 2026</span></a></li><li><a class="issue" href="/issue/276/" rel="noopener" target="_blank">
-<img alt="Bletel #276 – Jewish Hasidic Yiddish weekly, Montreal &amp; Tosh" height="480" loading="lazy" src="img/covers/hllx.jpg?v=2" width="311"/>
-<span class="issue-name">#276</span><span class="issue-date" dir="ltr">Nov 11, 2026</span></a></li><li><a class="issue" href="/issue/275/" rel="noopener" target="_blank">
-<img alt="Bletel #275 – Jewish Hasidic Yiddish weekly, Montreal &amp; Tosh" height="480" loading="lazy" src="img/covers/ldlf.jpg?v=2" width="311"/>
-<span class="issue-name">#275</span><span class="issue-date" dir="ltr">Nov 4, 2026</span></a></li><li><a class="issue" href="/issue/274/" rel="noopener" target="_blank">
-<img alt="Bletel #274 – Jewish Hasidic Yiddish weekly, Montreal &amp; Tosh" height="480" loading="lazy" src="img/covers/ucyo.jpg?v=2" width="311"/>
-<span class="issue-name">#274</span><span class="issue-date" dir="ltr">Oct 28, 2026</span></a></li></ul>
-</div>
 </section>
 <section class="pubs">
 <div class="wrap">
