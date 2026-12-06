@@ -499,5 +499,23 @@ archiveIssues().then(showIssues);
 </style><style id="booklet-phone-lower">
 /* Nudge the full booklet and anchored shadows down on phones only. */
 @media(max-width:480px){html body .hero .book.mock{top:calc(clamp(10px,1.4vw,24px) - 8px)}}
+</style><style id="phone-one-view">
+/* Phone: retain the original reading order, type size and booklet size. */
+@media(max-width:640px){
+  html body main > .hero{padding-top:23px!important;padding-bottom:22px!important;min-height:calc(100svh - 60px)!important;align-items:flex-start}
+  html body main > .hero .hero-grid{gap:3px!important}
+  html body main > .hero h1{margin-bottom:8px!important}
+  html body main > .hero .lede{margin-bottom:2px!important}
+  html body main > .hero .book.mock{margin-top:0!important;margin-bottom:14px!important}
+  html body main > .hero .btns{
+    flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;
+    max-width:none!important;width:auto;gap:9px!important;margin:0 auto!important;
+  }
+  html body main > .hero .btns .btn{
+    width:auto!important;min-width:0!important;height:44px!important;
+    padding-inline:clamp(10px,3.3vw,19px)!important;
+    font-size:14px!important;white-space:nowrap;
+  }
+}
 </style></body>
 </html>
