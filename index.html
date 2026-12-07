@@ -77,9 +77,15 @@ html body main > .hero{background:radial-gradient(ellipse 65% 88% at 76% 41%,rgb
 .book.mock .fan-contact-shadow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .book.mock .fan-link{position:absolute;inset:0;clip-path:polygon(41% 3%,96% 20%,59.5% 97%,4.4% 77.8%);pointer-events:auto;cursor:pointer}
 .book.mock .fan-link:focus-visible{background:rgba(255,255,255,.23)}
-/* Match the quick Shul Editions hover lift, with a small cover-only zoom. */
+/* Match the quick Shul Editions hover lift on the cover and its clipped overlap shadow. */
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .book.mock .fan-panel .live-booklet{transition:transform .2s ease}
+ .book.mock .fan-panel .live-booklet,
+ .book.mock .fan-shadow-hover{transition:transform .2s ease}
+ .book.mock .fan-shadow-hover{transform-box:view-box;transform-origin:center}
+ .book.mock .fan-panel:nth-child(2):has(.fan-link:hover) ~ .fan-contact-shadow[data-receiver="1"] .fan-shadow-hover,
+ .book.mock .fan-panel:nth-child(3):has(.fan-link:hover) ~ .fan-contact-shadow[data-receiver="2"] .fan-shadow-hover{
+  transform:translateY(var(--fan-shadow-lift)) scale(1.02)
+ }
  .book.mock .fan-panel:has(.fan-link:hover) .live-booklet{transform:translateY(-3px) scale(1.02)}
 }
 .book.mock .live-booklet{display:block;height:min(clamp(312px,36.5vw,710px),60.5vh);width:auto;max-width:none;overflow:visible}
@@ -320,6 +326,7 @@ function arrangeFan(){
   const segments=[s=>[s,0,0],s=>[1,0,s],s=>[1,s,1],s=>[1-s,1,1],s=>[0,1,1-s],s=>[0,1-s,0]];
   for(const edge of segments)for(let i=0;i<32;i++)artBoundary.push(screenPoint(...edge(i/32)));
   const silhouettes=fanPlacements.map(()=>[]);
+  const receiverFrames=[];
   const outlines=fanPlacements.map(([a,b,c,d,x,y],i)=>{
     panels[i].style.setProperty('--fan-placement',`translate(${x/1282*100}%,${y/1400*100}%) matrix(${a},${b},${c},${d},0,0)`);
     return artBoundary.map(([u,v])=>[a*u+c*v+x,b*u+d*v+y]);
@@ -335,7 +342,7 @@ function arrangeFan(){
   const castShade='#000';
   // The receiver clip is applied after the blur, so no shadow can reach the blue background.
   for(const [receiver,casters,z] of [[2,[0,1],2],[1,[0],4]]){
-    const plane=svg('svg',{class:'fan-contact-shadow',viewBox:'0 0 1282 1400',preserveAspectRatio:'none','aria-hidden':'true'});
+    const plane=svg('svg',{class:'fan-contact-shadow','data-receiver':receiver,viewBox:'0 0 1282 1400',preserveAspectRatio:'none','aria-hidden':'true'});
     plane.style.zIndex=z;
     const clipId='fan-receiver-'+receiver, filterId='fan-blur-'+receiver, softId='fan-falloff-'+receiver;
     const defs=svg('defs');
@@ -359,7 +366,13 @@ function arrangeFan(){
       silhouettes[caster].push(cast);
       clipped.append(cast);
     }
-    plane.append(defs,clipped);
+    // Move the entire clipped shadow in the receiving cover's own coordinate space.
+    const local=svg('g'),zoom=svg('g',{class:'fan-shadow-hover'}),world=svg('g');
+    world.append(clipped);
+    zoom.append(world);
+    local.append(zoom);
+    plane.append(defs,local);
+    receiverFrames[receiver]=[local,world];
     stage.append(plane);
   }
 
@@ -371,8 +384,14 @@ function arrangeFan(){
   const xs=outlines.flat().map(([x])=>x);
   const restLeft=Math.min(...xs),restRight=Math.max(...xs);
   let liftScale=1;
-  function measureLift(){liftScale=parseFloat(getComputedStyle(stage).scale)||1;}
+  function measureLift(){
+    const style=getComputedStyle(stage);
+    liftScale=parseFloat(style.scale)||1;
+    const height=parseFloat(style.height);
+    if(height>0)stage.style.setProperty('--fan-shadow-lift',(-3*1400/height)+'px');
+  }
   measureLift();
+  new ResizeObserver(measureLift).observe(stage);
   window.addEventListener('resize',measureLift,{passive:true});
   const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
   function setFloor(el,shift,span,strength){
@@ -402,7 +421,13 @@ function arrangeFan(){
       const dx=px-co*px+si*py;
       const dy=py-si*px-co*py+Math.sin(phase-.42)*[13,7,8][i]*ramp;
       const startX=co*x-si*y+dx,startY=si*x+co*y+dy;
-      panels[i].style.setProperty('--fan-placement',`translate(${startX/1282*100}%,${startY/1400*100}%) matrix(${co*a-si*b},${si*a+co*b},${co*c-si*d},${si*c+co*d},0,0)`);
+      const ma=co*a-si*b,mb=si*a+co*b,mc=co*c-si*d,md=si*c+co*d;
+      panels[i].style.setProperty('--fan-placement',`translate(${startX/1282*100}%,${startY/1400*100}%) matrix(${ma},${mb},${mc},${md},0,0)`);
+      if(receiverFrames[i]){
+        const [local,world]=receiverFrames[i],det=ma*md-mb*mc;
+        local.setAttribute('transform',`matrix(${ma} ${mb} ${mc} ${md} ${startX} ${startY})`);
+        world.setAttribute('transform',`matrix(${md/det} ${-mb/det} ${-mc/det} ${ma/det} ${(mc*startY-md*startX)/det} ${(mb*startX-ma*startY)/det})`);
+      }
       for(const shape of silhouettes[i])shape.setAttribute('transform',`matrix(${co} ${si} ${-si} ${co} ${dx} ${dy})`);
       for(const [cu,cv] of screenCorners){
         const wx=(co*a-si*b)*cu+(co*c-si*d)*cv+startX;
