@@ -24,6 +24,67 @@
 <link href="/styles.css?v=207" rel="stylesheet"/>
 <link href="/mincha/mincha.css?v=42" rel="stylesheet"/>
 <link rel="preload" as="fetch" href="/mincha/mincha.js?v=23" crossorigin="anonymous">
+<style id="mincha-editorial-masthead">
+/* Editorial masthead. All changes are scoped to the redesigned Mincha header. */
+html body .mn-hero.mn-editorial {background:#fff!important;color:var(--navy);padding:29px 0 14px}
+.mn-editorial::before,.mn-editorial::after{display:none!important}
+html body .mn-editorial>.mn-wrap {display:block}
+.me-mast {display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:21px}
+.me-mast .mn-lock {width:auto;align-items:flex-start!important;text-align:left;gap:9px;position:relative;padding-left:19px}
+.me-mast .mn-lock::before {content:"";position:absolute;left:0;top:0;bottom:1px;width:3px;background:var(--sky)}
+html body .mn-editorial .me-mast .mn-lock .mn-heb {font-size:clamp(47px,5.3vw,70px)!important;line-height:.85!important;color:var(--navy)}
+html body .mn-editorial .me-mast .mn-lock .mn-title {font-size:clamp(21px,2.3vw,28px)!important;line-height:1.1;margin:0!important;color:var(--navy);letter-spacing:-.015em}
+.me-edition{text-align:right}
+.mn-editorial .mn-date {color:var(--navy);font-size:15px}
+.mn-editorial .mn-sub {color:var(--navy);font-size:12px;opacity:1;margin:5px 0 0}
+.me-times {background:var(--ice);border-radius:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:17px 0}
+.me-cell {display:grid;grid-template-rows:auto auto auto;align-content:start;justify-items:start;row-gap:3px;padding:0 22px;min-width:0;text-align:left;color:var(--navy)}
+.me-cell+.me-cell {border-left:1px solid var(--sky)}
+.me-cell .mn-place {color:var(--navy);font-size:15px;grid-row:1/3;align-self:start;gap:6px}
+.me-cell .mn-place::before {animation:none;box-shadow:none;width:6px;height:6px;flex:none}
+.me-cell .mn-zh,.me-cell .mn-ze {color:var(--navy)}
+.me-cell .mn-ze {text-transform:none;letter-spacing:0}
+html body .mn-editorial .me-value {color:var(--navy);font-family:"Ordinary",sans-serif;font-size:clamp(24px,2.7vw,34px)!important;font-weight:600;line-height:1.1;margin-top:3px;white-space:nowrap}
+.mn-editorial .me-value small,.mn-editorial .me-value .mn-sec {color:var(--navy)}
+.mn-editorial .me-value small {margin-left:3px}
+@media (max-width:680px) {
+ html body .mn-hero.mn-editorial{padding-top:25px;padding-bottom:10px}
+ .me-mast{display:grid;gap:16px;padding-bottom:17px}
+ .me-mast .mn-lock{padding-left:12px;gap:7px}
+ .me-edition{text-align:left;padding-left:0;display:flex;align-items:baseline;gap:5px 9px;flex-wrap:wrap}
+ .mn-editorial .mn-date{font-size:12px}
+ .mn-editorial .mn-sub{font-size:10px;margin:0}
+ .me-times{padding:13px 0;grid-template-columns:1.12fr 1.08fr .80fr}
+ .me-cell{padding:0 8px;row-gap:2px}
+ .me-cell .mn-place{font-size:10px;gap:4px;white-space:nowrap}
+ .me-cell .mn-ze{font-size:9px;white-space:nowrap}
+ html body .mn-editorial .me-cell .mn-zh{font-size:13px!important;white-space:nowrap}
+ html body .mn-editorial .me-value{font-size:clamp(18px,5.6vw,24px)!important}
+ .mn-editorial .me-value small{font-size:.43em;margin-left:2px}
+ .mn-editorial .me-value .mn-sec{font-size:.43em}
+}
+.me-cell{grid-template-rows:18px 14px auto}
+html body .mn-editorial .me-value{font-family:"Poppins",sans-serif}
+@media (max-width:680px){.me-cell{grid-template-rows:15px 12px auto}.mn-editorial .me-value .mn-sec{font-size:.40em}}
+/* Bring the Hebrew and English together without changing either typeface. */
+.mn-editorial .me-mast .mn-lock{gap:0}
+html body .mn-editorial .me-mast .mn-lock .mn-title{margin-top:-3px!important}
+.mn-editorial .me-mast .mn-lock::before{bottom:0}
+.mn-editorial .me-cell{align-items:start;grid-template-rows:18px 14px auto}
+.mn-editorial .me-cell .mn-place{line-height:18px}
+.mn-editorial .me-cell .mn-zh{line-height:18px}
+.mn-editorial .me-cell .mn-ze{line-height:14px}
+@media (max-width:680px){
+ .mn-editorial .me-mast .mn-lock{gap:0}
+ html body .mn-editorial .me-mast .mn-lock .mn-title{margin-top:-2px!important}
+ .mn-editorial .me-cell{grid-template-rows:15px 12px auto}
+ .mn-editorial .me-cell .mn-place,.mn-editorial .me-cell .mn-zh{line-height:15px}
+ .mn-editorial .me-cell .mn-ze{line-height:12px}
+}
+html body .mn-editorial .me-mast .mn-lock .mn-title {
+  letter-spacing:.015em;
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,24 +96,30 @@
 </div>
 </header>
 <main id="main" class="mn">
-<section class="mn-hero"><div aria-hidden="true" class="hero-bg"></div>
+<section class="mn-hero mn-editorial" aria-labelledby="mn-headline">
  <div class="mn-wrap">
-  <div>
+  <div class="me-mast">
    <div class="mn-lock">
     <span class="mn-heb" lang="he" dir="rtl" aria-hidden="true">זמני מנחה</span>
-    <h1 class="mn-title">Mincha Times</h1>
+    <h1 class="mn-title" id="mn-headline">Mincha Times</h1>
+   </div>
+   <div class="me-edition">
+    <div class="mn-date" id="mn-date"></div>
     <p class="mn-sub" id="mn-season">Winter schedule · Cheshvan 5787</p>
    </div>
   </div>
-  <div class="mn-clock" aria-label="Current date and time in Montreal">
-   <div>
-    <div class="mn-date" id="mn-date"></div>
-    <div class="mn-time" id="mn-time"></div>
+  <div class="me-times">
+   <div class="me-cell">
+    <span class="mn-place">Montreal time</span>
+    <div class="mn-time me-value" id="mn-time"></div>
    </div>
-   <span class="mn-place">Montreal time</span>
-   <div class="mn-zm">
-    <div class="mn-zi"><span class="mn-zh" lang="he" dir="rtl">מנחה גדולה</span><span class="mn-ze">Mincha Gedola</span><span class="mn-zt" id="mn-gedola"></span></div>
-    <div class="mn-zi"><span class="mn-zh" lang="he" dir="rtl">שקיעה</span><span class="mn-ze">Shkia</span><span class="mn-zt" id="mn-shkia"></span></div>
+   <div class="me-cell">
+    <span class="mn-zh" lang="he" dir="rtl">מנחה גדולה</span><span class="mn-ze">Mincha Gedola</span>
+    <span class="mn-zt me-value" id="mn-gedola"></span>
+   </div>
+   <div class="me-cell">
+    <span class="mn-zh" lang="he" dir="rtl">שקיעה</span><span class="mn-ze">Shkia</span>
+    <span class="mn-zt me-value" id="mn-shkia"></span>
    </div>
   </div>
  </div>
